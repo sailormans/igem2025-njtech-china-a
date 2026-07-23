@@ -1,0 +1,91 @@
+<footer class="footer">
+  <div class="footer-trim"></div>
+
+  <div style="position: relative; z-index: 1; ">
+    <div class="px-4 pt-5 pb-3">
+      <div class="row text-start text-md-left">
+
+        <!-- Quick Links -->
+        <div class="col-md-3 mb-4">
+          <h5>Quick Links :</h5>
+          <ul class="list-unstyled ps-4">
+            <li><a href="{{ url_for('pages', page='contribution') }}">Contribution</a></li>
+            <li><a href="{{ url_for('pages', page='part') }}">Parts</a></li>
+            <li><a href="{{ url_for('pages', page='model') }}">Model</a></li>
+            <li><a href="{{ url_for('pages', page='education') }}">Education</a></li>
+            <li><a href="{{ url_for('pages', page='members') }}">Members</a></li>
+          </ul>
+        </div>
+
+        <!-- Follow Us -->
+        <div class="col-md-4 mb-4">
+          <h5>Follow us :</h5>
+          <div class="d-flex flex-row justify-content-start gap-3 pb-2">
+            <img src="https://static.igem.wiki/teams/5809/footer/redbook1.webp" alt="QR Code 1" class="img-fluid"
+              style="max-width: 6.25rem; flex-shrink: 0;">
+            <img src="https://static.igem.wiki/teams/5809/footer/bilibili1.webp" alt="QR Code 2" class="img-fluid"
+              style="max-width: 6.25rem; flex-shrink: 0;">
+            <img src="https://static.igem.wiki/teams/5809/footer/wechat1.webp" alt="QR Code 3" class="img-fluid"
+              style="max-width: 6.25rem; flex-shrink: 0;">
+          </div>
+          <h5 class="mb-0 mt-4">Contact us :</h5>
+          <p class="ps-4">
+            Address: 30 Puzhu South Road, Nanjing, Jiangsu, 211816, P. R. China
+          </p>
+        </div>
+
+        <!-- About Us -->
+        <div class="col-md-5 mb-4">
+          <h5>About us :</h5>
+          <div class="d-flex flex-wrap justify-content-center align-items-center gap-4 py-3 logos-container">
+            <img src="https://static.igem.wiki/teams/5809/footer/logo.svg" alt="Logo 1" class="img-fluid logo-item"
+              style="max-height: 70px; min-height: 50px; object-fit: contain; flex-shrink: 0; transition: transform 0.3s ease;">
+            <img src="https://static.igem.wiki/teams/5809/footer/school.svg" alt="Logo 2" class="img-fluid logo-item"
+              style="max-height: 70px; min-height: 50px; object-fit: contain; flex-shrink: 0; transition: transform 0.3s ease;">
+            <img src="https://static.igem.wiki/teams/5809/footer/college.webp" alt="Logo 3" class="img-fluid logo-item"
+              style="max-height: 70px; min-height: 50px; object-fit: contain; flex-shrink: 0; transition: transform 0.3s ease;">
+            <img src="https://static.igem.wiki/teams/5809/footer/college2.webp" alt="Logo 4" class="img-fluid logo-item"
+              style="max-height: 70px; min-height: 50px; object-fit: contain; flex-shrink: 0; transition: transform 0.3s ease;">
+            <img src="https://static.igem.wiki/teams/5809/footer/college3.webp" alt="Logo 5" class="img-fluid logo-item"
+              style="max-height: 70px; min-height: 50px; object-fit: contain; flex-shrink: 0; transition: transform 0.3s ease;">
+          </div>
+          <style>
+            .logo-item:hover {
+              transform: scale(1.05);
+            }
+            /* 响应式设计 */
+            @media (max-width: 768px) {
+              .logos-container {
+                gap: 20px !important;
+              }
+              .logo-item {
+                max-height: 60px !important;
+                min-height: 40px !important;
+              }
+            }
+            @media (max-width: 576px) {
+              .logos-container {
+                gap: 15px !important;
+              }
+              .logo-item {
+                max-height: 50px !important;
+                min-height: 35px !important;
+              }
+            }
+          </style>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom text-center py-3" style="position: relative; z-index: 1;">
+      <p class="mb-0"><small>© 2025 - Content on this site is licensed under a <a class="subfoot"
+            href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0
+            International license</a>.</small></p>
+      <p><small>The repository used to create this website is available at <a
+            href="https://gitlab.igem.org/2025/njtech-china-a">gitlab.igem.org/2025/njtech-china-a</a>.</small></p>
+    </div>
+    <img src="https://static.igem.wiki/teams/5809/footer/bg.svg"
+      style="position: absolute; bottom:0; left:0; width:90%; z-index:0; object-fit: cover;  pointer-events: none;">
+  </div>
+</footer>

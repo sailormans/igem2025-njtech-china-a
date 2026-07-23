@@ -1,0 +1,237 @@
+{% extends "layout.html" %}
+{% block title %}Part |{% endblock %}
+{% block page_content_css %}
+<link href="{{ url_for('static', filename = 'css/template.css') }}" rel="stylesheet">
+{% endblock %}
+{% block page_content %}
+<div class="part-main row p-3">
+  <!-- 左侧导航 -->
+  <div class="col-md-3 sidebar">
+    <h2>Part</h2>
+    <ul class="sidebar-list">
+      <li><a href="#new-peptide" class="circle-link">New peptide</a>
+        <div class="progress-bar"></div>
+      </li>
+      <li><a href="#cecb" class="circle-link">CecB</a></li>
+      <li><a href="#mutation" class="circle-link">Mutation</a></li>
+      <li><a href="#fmn" class="circle-link">FMN</a></li>
+    </ul>
+  </div>
+
+  <!-- 右侧内容 -->
+  <div class="col-md-8 content part bodyText">
+    <section id="new-peptide">
+      <h2>New peptide</h2>
+      <div class="section-content">
+        <table class="table-style">
+          <thead>
+            <tr>
+              <th>Part number</th>
+              <th>Typology</th>
+              <th>Name</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-252fw60d" target="_blank"><span>BBa_252FW60D</span></a></td>
+              <td>Coding</td>
+              <td>PelB-NJT-Lyy-742</td>
+              <td>A small molecule peptide sequence derived from <span class="italic">subtilis</span>, with broad-spectrum antibacterial properties and particularly sensitive to Gram-positive and Gram-negative bacterium.</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-25njx9wh" target="_blank"><span>BBa_25NJX9WH</span></a></td>
+              <td>Plasmid</td>
+              <td>T7 promoter RBS PelB-NJT-Lyy-742 6×His Tag</td>
+              <td>pelB-yin-cecB singal-point mutation plasmid</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="cecb">
+      <h2>CecB</h2>
+      <div class="section-content">
+        <table class="table-style">
+          <thead>
+            <tr>
+              <th>Part number</th>
+              <th>Typology</th>
+              <th>Name</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-25830mhi" target="_blank"><span>BBa_25830MHI</span></a></td>
+              <td>Plasmid</td>
+              <td>pET-28a-Yin-cecB</td>
+              <td>The anionic antioxidant peptides derived from pigs are selected for protecting the host. However, before use, the anionic antioxidant peptides need to be broken down. We use EDPNG for the breaking process. Compared with traditional cutting methods such as TEV enzyme and enterokinase, this method is faster and more efficient.</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-25tq74ux" target="_blank"><span>BBa_25TQ74UX</span></a></td>
+              <td>Coding</td>
+              <td>EDPNG</td>
+              <td>EDPNG is a peptide sequence that can undergo self-ligation through pH regulation. It consists of five amino acids and is cleaved by a cleavage solution.</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-25dw75z0" target="_blank"><span>BBa_25DW75Z0</span></a></td>
+              <td>Plasmid</td>
+              <td>pET-28a-cecB</td>
+              <td>cecropin B was originally isolated from the tansy moth. It is a heat-stable soluble peptide that exhibits broad antibacterial activity. It has inhibitory effects on both Gram-positive and Gram-negative bacteria as well as viruses, but has little destructive effect on eukaryotic cells.</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-252vlv5e" target="_blank"><span>BBa_252VLV5E</span></a></td>
+              <td>Plasmid</td>
+              <td>pET-28a-pelB-Yin-cecB</td>
+              <td>The signal peptide can assist proteins in completing their transport process, regulate the translation speed of proteins, and provide them with more opportunities to fold correctly and be post-processed into active proteins. And The anionic antioxidant peptides derived from pigs are selected for protecting the host. However, before use, the anionic antioxidant peptides need to be broken down. We use EDPNG for the breaking process. Compared with traditional cutting methods such as TEV enzyme and enterokinase, this method is faster and more efficient.</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-k4241020" target="_blank"><span>BBa_K4241020</span></a></td>
+              <td>Coding</td>
+              <td>Cecropin B bacterial expression</td>
+              <td>Cecropin B</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-25ksq35g" target="_blank"><span>BBa_25KSQ35G</span></a></td>
+              <td>Coding</td>
+              <td>anion antioxidant peptides</td>
+              <td>antimicrobial peptides, the anionic antioxidant peptide (DAQEKLEIEAEGE) from porcine myofibrillar protein is incorporated into it, reducing the toxicity of the antimicrobial peptides to the host. The anionic antioxidant peptide derived from pigs is selected to protect the host. However, before use, the anionic antioxidant peptide needs to be broken down to better combine with other proteins and reduce the effect of its positive charge, protecting the host and allowing it to grow normally.</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-j32015" target="_blank"><span>BBa_J32015</span></a></td>
+              <td>Miscellaneous (Deprecated)</td>
+              <td>PelB leader sequence; directs protein to E. coli periplasmic membrane</td>
+              <td>The pelB leader sequence is a sequence of amino acids which when attached to a protein, directs the protein to the periplasmic membrane of E. coli, where the sequence is removed by pelB peptidase. It is used to direct coat protein-antigen fusions to the cell surface.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="mutation">
+      <h2>Mutation</h2>
+      <div class="section-content">
+        <table class="table-style">
+          <thead>
+            <tr>
+              <th>Part number</th>
+              <th>Typology</th>
+              <th>Name</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-25xcjstb" target="_blank"><span>BBa_25XCJSTB</span></a></td>
+              <td>Coding</td>
+              <td>pelB-yin-CecB-E10K</td>
+              <td>pelB-yin-CecB Single-point mutant</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-25vj7e7o" target="_blank"><span>BBa_25VJ7E7O</span></a></td>
+              <td>Coding</td>
+              <td>pelB-yin-cecB-N15K</td>
+              <td>pelB-yin-CecB Single-point mutant</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-25ghd6sd" target="_blank"><span>BBa_25GHD6SD</span></a></td>
+              <td>Coding</td>
+              <td>pelB-yin-cecB-P25A</td>
+              <td>pelB-yin-CecB Single-point mutant</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-2598q7r2" target="_blank"><span>BBa_2598Q7R2</span></a></td>
+              <td>Coding</td>
+              <td>pelB-yin-cecB-V29W</td>
+              <td>pelB-yin-CecB Single-point mutant</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-25wpebxg" target="_blank"><span>BBa_25WPEBXG</span></a></td>
+              <td>Plasmid</td>
+              <td>T7 promoter RBS PelB-yin-CecB-E10K 6×His Tag</td>
+              <td>pelB-yin-cecB singal-point mutation plasmid</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-25gd813b" target="_blank"><span>BBa_25GD813B</span></a></td>
+              <td>Plasmid</td>
+              <td>T7 promoter RBS pelB-yin-cecB-N15K 6×His Tag</td>
+              <td>pelB-yin-cecB singal-point mutation plasmid.</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-25yozdzj" target="_blank"><span>BBa_25YOZDZJ</span></a></td>
+              <td>Plasmid</td>
+              <td>T7 promoter RBS pelB-yin-cecB-P25A 6×His Tag</td>
+              <td>pelB-yin-cecB singal-point mutation plasmid.</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-25klvabp" target="_blank"><span>BBa_25KLVABP</span></a></td>
+              <td>Plasmid</td>
+              <td>T7 promoter RBS pelB-yin-cecB-V29W 6×His Tag</td>
+              <td>pelB-yin-cecB singal-point mutation plasmid</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="fmn">
+      <h2>FMN</h2>
+      <div class="section-content">
+        <table class="table-style">
+          <thead>
+            <tr>
+              <th>Part number</th>
+              <th>Typology</th>
+              <th>Name</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-25cxh040" target="_blank"><span>BBa_25CXH040</span></a></td>
+              <td>Coding</td>
+              <td>J23100 promoter-RBS-Bs2-6xHis-T7 termonator</td>
+              <td>Flavin mononucleotide (FMN)-dependent fluorescent protein Bs2. Bs2 is one of the fluorescent proteins based on flavin mononucleotide (FMN). To learn more about this flavin mononucleotide (FMN)-based fluorescent protein for more information, please view doi: 10.1016 / / j.j biotec. 2019.08.019</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-j72177" target="_blank"><span>BBa_J72177</span></a></td>
+              <td>Regulatory</td>
+              <td>J23100</td>
+              <td>Synthetic constitutive promoter. BglBrick version of [[Part:BBa_J23100]]. Referred to internally as bca1152.</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-k4634001" target="_blank"><span>BBa_K4634001</span></a></td>
+              <td>RBS</td>
+              <td>RBS</td>
+              <td>The T7 promoter is a sequence of DNA 19 base pairs long up to transcription start site at +1 that is recognized by T7 RNA polymerase1. T7 polymerase is extremely promoter-specific and transcribes only DNA downstream of a T7 promoter. The T7 promoter is commonly used to regulate gene expression of recombinant proteins, which can be subsequently used for a variety of downstream research applications</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-k4119002" target="_blank"><span>BBa_K4119002</span></a></td>
+              <td>Reporter</td>
+              <td>flavin mononucleotide (FMN)-dependent fluorescent protein Bs2</td>
+              <td>it's a flavin mononucleotide (FMN)-dependent fluorescent protein Bs2</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-k4587201" target="_blank"><span>BBa_K4587201</span></a></td>
+              <td>Miscellaneous (Deprecated)</td>
+              <td>polyhistidine tag (6xHis-tag)</td>
+              <td>6xHis-tag is an amino acid motif consisting of at least six histidine residues, which is fused to the carboxyl (C-) or amino (N-) terminus of a target protein. It is a widely used affinity tag for protein purification due to its small size and its ability to bind to several types of immobilized ions like nickel, cobalt and copper.</td>
+            </tr>
+            <tr>
+              <td><a href="https://registry.igem.org/parts/bba-k5366069" target="_blank"><span>BBa_K5366069</span></a></td>
+              <td>Terminator</td>
+              <td>T7 terminator</td>
+              <td>Terminator for bacterial expression</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block page_content_js %}
+<script src="{{ url_for('static', filename = 'js/template.js') }}"></script>
+{% endblock %}

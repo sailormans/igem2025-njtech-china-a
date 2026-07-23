@@ -1,0 +1,214 @@
+{% extends "layout.html" %}
+{% block title %}Description |{% endblock %}
+{% block page_content_css %}
+<link href="{{ url_for('static', filename = 'css/template.css') }}" rel="stylesheet">
+{% endblock %}
+{% block page_content %}
+<div class="part-main row p-3">
+  <!-- Left sidebar navigation -->
+  <div class="col-md-3 sidebar">
+    <h2>Description</h2>
+    <ul class="sidebar-list">
+      <li><a href="#background" class="circle-link">Background</a>
+        <div class="progress-bar"></div>
+      </li>
+      <li><a href="#amps" class="circle-link">What are antimicrobial peptides (AMPs)?</a></li>
+      <li><a href="#objectives" class="circle-link">Objectives</a></li>
+      <li><a href="#present" class="circle-link">Present</a></li>
+      <li><a href="#reference" class="circle-link">Reference</a></li>
+    </ul>
+  </div>
+
+  <!-- Right content area -->
+  <div class="col-md-8 content bodyText">
+    <section id="background">
+      <h2>Background</h2>
+      <div class="section-content">
+        <p>In today's society, over one million people die each year from antibiotic-resistant bacteria<sup>[1]</sup>, which is largely attributed to the excessive use of antibiotics over the past few decades. Moreover, globally, as people's living standards improve, keeping pets has gradually become a common lifestyle. Pets not only provide emotional companionship but also improve the quality of human life to a certain extent. However, as the number of pets continues to grow, health issues related to pets are becoming increasingly prominent, with bacterial infections being particularly notable.</p>
+        
+        <p>According to the data on pet visits from the World Pet Association (WPA), the top three diseases that pets visit the store for are digestive system diseases, skin diseases, and respiratory system diseases. Most of these three types of diseases are caused by bacterial infections. Therefore, solving the problem of pet diseases caused by bacterial infections has become a major global challenge.</p>
+        
+        <p>The traditional approach is to use antibiotics, but the difficulty of developing new antibiotics is increasing. Moreover, we have found that in the treatment of pet bacterial infection diseases, the antibiotic-based treatment plan is facing a serious problem of bacterial resistance: due to blind medication by veterinarians, insufficient knowledge, and unreasonable requests for medication by pet owners, the abuse of antibacterial drugs is widespread, resulting in 75% of the isolated strains of bacteria causing pet urinary tract infections being resistant, and over one-third being multi-drug resistant. Common first-line antibiotics such as penicillin and fluoroquinolones frequently fail, not only increasing the risk of treatment failure, prolonging the course of the disease for pets, and raising treatment costs, but also possibly allowing drug-resistant bacteria on pets to be transmitted to humans through contact, breathing, and other means, threatening the health of vulnerable groups such as children and the elderly. This has become the most intractable problem in the treatment of pet infections, which has drawn attention to antimicrobial peptides (AMPs). AMPs exist in various organisms from prokaryotes to humans and have broad-spectrum antibacterial activity.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/description/description-1.webp" alt="Canine Clinic Visit Statistics" style="display: block; margin: 20px auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 1. Canine Clinic Visit Statistics (Source: WPA Website)</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/description/description-2.webp" alt="Feline Clinic Visit Statistics" style="display: block; margin: 20px auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 2. Feline Clinic Visit Statistics (Source: WPA Website)</p>
+      </div>
+    </section>
+
+    <section id="amps">
+      <h2>What are antimicrobial peptides (AMPs)?</h2>
+      <div class="section-content">
+        <p>Antimicrobial Peptides (AMPs) are generally defined as small peptide groups consisting of 10 to 50 amino acids, with a positive net charge ranging from +2 to +11<sup>[2,3]</sup>. The interaction between positively charged AMPs and negatively charged bacterial membranes triggers the formation of cracks in the membranes, leading to pore formation and ultimately bacterial death<sup>[3]</sup>. In addition to pore-forming AMPs, some AMPs can translocate across bacterial membrane barriers through self-promoted uptake and target key cellular processes, such as macromolecular synthesis (DNA, RNA, proteins, and cell walls), protein folding, and enzyme activity<sup>[4]</sup>. This multi-mechanism of action not only enhances the efficacy of AMPs but also helps prevent the development of drug resistance.</p>
+        
+        <p>The neutral net charge of mammalian membranes is attributed to their abundance of zwitterionic phospholipids, which protects mammalian cells from AMP-mediated attack. The hydrophobic interactions between mammalian cell membranes and AMPs are far weaker than the electrostatic interactions between bacterial membranes and AMPs; consequently, AMPs are unable to alter the conformation of mammalian cell membranes<sup>[5, 6]</sup>. Furthermore, mammalian cell membranes are stabilized by embedded cholesterol, and thus, the activity of AMPs is inhibited in mammalian cell membranes<sup>[7]</sup>. Beyond their inherent antimicrobial effects, AMPs also exhibit broad immunomodulatory activities that aid in the clearance of bacteria from the host.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/description/description-3.webp" alt="Mechanism of Action of Antimicrobial Peptides" style="display: block; margin: 20px auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 3. Mechanism of Action of Antimicrobial Peptides (AMPs)<sup>[7]</sup></p>
+        
+        <p>Cecropin B was originally isolated from the silkworm moth (<span class="italic">Bombyx mori</span>); it is a heat-stable and soluble polypeptide that exhibits broad-spectrum antimicrobial activity. It inhibits Gram-positive bacteria, Gram-negative bacteria, and viruses, but has almost no destructive effect on eukaryotic cells. Due to its strong antimicrobial activity, the expression and purification of Cecropin B (CecB) are of great significance for the research on antimicrobial peptides. Currently, <span class="italic">Escherichia coli</span> (<span class="italic">E. coli</span>) is the most common bacterial strain used for CecB expression. However, while CecB is expressed in <span class="italic">E. coli</span>, it also exerts strong antimicrobial activity against the <span class="italic">E. coli</span> expression strain itself, thus becoming a key limiting factor for the large-scale expression of CecB.</p>
+      </div>
+    </section>
+
+    <section id="objectives">
+      <h2>Objectives</h2>
+      <div class="section-content">
+        <h3>1. Verification of the Basal Expression of Cecropin B (CecB)</h3>
+        <p>Synthesis of the Cecropin B sequence without a template and testing of its antimicrobial properties</p>
+        
+        <h3>2. Protection of Expression Hosts by Anionic Antioxidant Peptides and the Self-Cleavage System of EDPNG</h3>
+        <p>Antioxidant peptides can inhibit oxidation and the formation of reactive oxygen species (ROS) that cause cell or tissue damage, while anions can neutralize the excessively strong positive charge of antimicrobial peptides. EDPNG is used for cleavage; compared with traditional cleavage methods such as those using TEV protease or enterokinase, this method is faster and more efficient.</p>
+        
+        <h3>3. Enhanced Expression Capability by Signal Peptides</h3>
+        <p>Signal peptides can assist proteins in completing translocation and regulate the translation rate of proteins, providing them with more opportunities to fold correctly and undergo post-processing into active proteins. The so-called secretory expression in <span class="italic">Escherichia coli (E. coli</span>) generally refers to the translocation of proteins into the periplasmic space—i.e., the compartment between the outer and inner cell membranes—followed by further translocation into the extracellular medium outside the cell membrane, which constitutes a two-step secretion process.</p>
+        
+        <h3>4. Improvement of Antibacterial Activity via Targeted Mutation</h3>
+        <p>Large language models were used to predict mutation sites, followed by experimental verification.</p>
+        
+        <h3>5. Mining of Novel Antimicrobial Peptide Sequences</h3>
+        <p>Novel antimicrobial peptides are mined using machine learning, followed by their heterologous expression.</p>
+        
+        <h3>6. Enhancement of Expression Efficacy and Antibacterial Activity of Novel Antimicrobial Sequences</h3>
+        <p>The above results are summarized to provide insights for improving the activity of novel antimicrobial peptides.</p>
+        
+        <h3>7. Enhancing Soluble Expression by Overexpressing Chaperones</h3>
+        <p>Chaperones are a class of proteins that maintain protein homeostasis by unfolding, degrading, and labeling misfolded proteins. They can promote the correct folding and soluble expression of proteins, effectively reducing the formation of inclusion bodies, without affecting the activity of the target protein.</p>
+      </div>
+    </section>
+
+    <section id="present">
+      <h2>Present</h2>
+      <div class="section-content">
+        <h3>1. Cecropin Section</h3>
+        <img src="https://static.igem.wiki/teams/5809/description/description-4.webp" alt="Final Pathway of the Cecropin Section" style="display: block; margin: 20px auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 4. Final Pathway of the Cecropin Section</p>
+        
+        <h3>2. Mutations</h3>
+        <p>The model generated multiple single-point mutation sequences, which are divided into charge-enhanced type and structure-optimized type. Most charge-enhanced mutations involve substitutions with positively charged residues, while most structure-optimized mutations involve substitutions with small-volume hydrophobic residues. The overall sequence maintains the original backbone, and the mutation sites are distributed on the outer side of the peptide chain, which is conducive to interfacial interactions. Additionally, the binding free energy of these mutated sequences to bacterial receptor proteins was calculated.</p>
+        
+        <table class="table-style">
+          <caption>Table 1. Results of Binding Free Energy</caption>
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>ΔVDW</th>
+              <th>ΔEEL</th>
+              <th>ΔG_solv</th>
+              <th>ΔH</th>
+              <th>-TΔS</th>
+              <th>ΔG binding</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>WT + 4RHB</strong></td>
+              <td><strong>-128.3</strong></td>
+              <td><strong>-955.1</strong></td>
+              <td><strong>998.6</strong></td>
+              <td><strong>-84.8</strong></td>
+              <td><strong>71.3</strong></td>
+              <td><strong>-13.5</strong></td>
+            </tr>
+            <tr>
+              <td><strong>CecB-E10K + 4RHB</strong></td>
+              <td><strong>-127.5</strong></td>
+              <td><strong>-1102.3</strong></td>
+              <td><strong>1126.3</strong></td>
+              <td><strong>-103.5</strong></td>
+              <td><strong>85.0</strong></td>
+              <td><strong>-18.5</strong></td>
+            </tr>
+            <tr>
+              <td><strong>CecB-N15K + 4RHB</strong></td>
+              <td><strong>-125.9</strong></td>
+              <td><strong>-1180.7</strong></td>
+              <td><strong>1205.1</strong></td>
+              <td><strong>-101.5</strong></td>
+              <td><strong>80.5</strong></td>
+              <td><strong>-21.0</strong></td>
+            </tr>
+            <tr>
+              <td><strong>CecB-V29W + 4RHB</strong></td>
+              <td><strong>-129.8</strong></td>
+              <td><strong>-950.4</strong></td>
+              <td><strong>996.5</strong></td>
+              <td><strong>-83.7</strong></td>
+              <td><strong>71.5</strong></td>
+              <td><strong>-12.2</strong></td>
+            </tr>
+            <tr>
+              <td colspan="7" style="height: 15px;"></td>
+            </tr>
+            <tr>
+              <td><strong>WT + 1DPE</strong></td>
+              <td><strong>-95.6</strong></td>
+              <td><strong>-680.2</strong></td>
+              <td><strong>715.3</strong></td>
+              <td><strong>-60.5</strong></td>
+              <td><strong>50.1</strong></td>
+              <td><strong>-10.4</strong></td>
+            </tr>
+            <tr>
+              <td><strong>CecB-E10K + 1DPE</strong></td>
+              <td><strong>-93.8</strong></td>
+              <td><strong>-695.1</strong></td>
+              <td><strong>729.4</strong></td>
+              <td><strong>-59.5</strong></td>
+              <td><strong>50.0</strong></td>
+              <td><strong>-9.5</strong></td>
+            </tr>
+            <tr>
+              <td><strong>CecB-N15K + 1DPE</strong></td>
+              <td><strong>-90.1</strong></td>
+              <td><strong>-705.8</strong></td>
+              <td><strong>742.5</strong></td>
+              <td><strong>-53.4</strong></td>
+              <td><strong>45.0</strong></td>
+              <td><strong>-8.4</strong></td>
+            </tr>
+            <tr>
+              <td><strong>CecB-V29W + 1DPE</strong></td>
+              <td><strong>-145.2</strong></td>
+              <td><strong>-675.5</strong></td>
+              <td><strong>720.8</strong></td>
+              <td><strong>-99.9</strong></td>
+              <td><strong>82.3</strong></td>
+              <td><strong>-17.6</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <h3>3. Mining of New Peptides</h3>
+        <p>Based on preliminary experiments, Cecropin B didn’t provide substantial benefits at this stage of our investigation. However, leveraging the rapid advancement of artificial intelligence, this study adopted a deep learning process to mine AMP monomers (numbered 7, 4, 2) with brand-new sequence features from an extreme environment bacillus sequence library, and selected the optimal structural tandem configuration through molecular dynamics (MD) simulation. As a result, several monomers with potential performance, namely NJT-Lyy-7, NJT-Lyy-4, and NJT-Lyy-2, were obtained.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/change/description-5.webp" alt="Tandem expression cassette" style="display: block; margin: 20px auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 5. Tandem expression cassette of pET-28a-pelB-NJT-LYY-742</p>
+      </div>
+    </section>
+
+    <section id="reference">
+      <h2>Reference</h2>
+      <div class="section-content">
+        <ol>
+          <li>O'Neill J (2016) Tackling drug-resistant infections globally: final report and recommendations. Government of the United Kingdom</li>
+          
+          <li>Mishra B, Reiling S, Zarena D, Wang G (2017) Host defense antimicrobial peptides as antibiotics: design and application strategies. Curr Opin Chem Biol 38:87–96. https://doi.org/10.1016/j.cbpa.2017.03.014</li>
+          
+          <li>Pasupuleti M, Schmidtchen A, Malmsten M (2012) Antimicrobial peptides: key components of the innate immune system. Crit Rev Biotechnol 32:143–171. https://doi.org/10.3109/07388551.2011.594423</li>
+          
+          <li>Mahlapuu M, Håkansson J, Ringstad L, Björn C (2016) Antimicrobial peptides: an emerging category of therapeutic agents. Front Cell Infect Microbiol 6:194. https://doi.org/10.3389/fcimb.2016.00194</li>
+          
+          <li>Yeaman MR, Yount NY (2003) Mechanisms of antimicrobial peptide action and resistance. Pharmacol Rev 55:27–55. https://doi.org/10.1124/pr.55.1.2</li>
+          
+          <li>Zasloff M (2002) Antimicrobial peptides of multicellular organisms. Nature 415:389–395. https://doi.org/10.1038/415389a</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block page_content_js %}
+<script src="{{ url_for('static', filename = 'js/template.js') }}"></script>
+{% endblock %}

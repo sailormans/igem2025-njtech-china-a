@@ -1,0 +1,375 @@
+{% extends "layout.html" %}
+{% block title %}Model |{% endblock %}
+{% block page_content_css %}
+<link href="{{ url_for('static', filename = 'css/template.css') }}" rel="stylesheet">
+<style>
+  .reference-link {
+    color: #0066cc;
+    text-decoration: underline;
+    font-weight: 500;
+  }
+  .reference-link:hover {
+    color: #0052a3;
+    text-decoration: none;
+  }
+</style>
+{% endblock %}
+{% block page_content %}
+<div class="part-main row p-3">
+  <!-- 左侧导航 -->
+  <div class="col-md-3 sidebar">
+    <h2>Model</h2>
+    <ul class="sidebar-list">
+      <li><a href="#abstract" class="circle-link">Abstract</a>
+        <div class="progress-bar"></div>
+      </li>
+      <li><a href="#materials-methods" class="circle-link">Materials and Methods</a></li>
+      <li><a href="#ai-screening" class="circle-link">AI-driven Screening</a></li>
+      <li><a href="#llm-design" class="circle-link">LLM-based Design</a></li>
+      <li><a href="#peptide-construction" class="circle-link">Peptide Construction</a></li>
+      <li><a href="#molecular-docking" class="circle-link">Molecular Docking and Dynamics</a></li>
+      <li><a href="#results" class="circle-link">Results</a></li>
+      <li><a href="#cecropin-evaluation" class="circle-link">Cecropin B Mutants Evaluation</a></li>
+      <li><a href="#amp-identification" class="circle-link">AI-Driven AMP Identification</a></li>
+      <li><a href="#interaction-analysis" class="circle-link">Interaction Analysis</a></li>
+      <li><a href="#discussion" class="circle-link">Discussion</a></li>
+      <li><a href="#conclusion" class="circle-link">Conclusion</a></li>
+      <li><a href="#reference" class="circle-link">Reference</a></li>
+    </ul>
+  </div>
+
+  <!-- 右侧内容 -->
+  <div class="col-md-8 content bodyText">
+    <h1 class="textCenter pb-4">A Dual-Track Computational Framework Integrating Deep Learning and Large Language Models for Rational Optimization and Target Validation of Antimicrobial Peptides</h1>
+
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <div class="section-content">
+        <p><span class="strong">Objective:</span> To address the growing challenge of antibiotic resistance, this study aims to develop a computational framework that integrates artificial intelligence (AI) with molecular simulations. The framework enables efficient genomic mining and assembly of novel antimicrobial peptides (AMPs), rational optimization of known AMPs, and elucidation of their potential mechanisms of action.</p>
+        
+        <p><span class="strong">Methods:</span> The framework incorporates two complementary AI strategies. First, a deep learning pipeline was applied to an extremophilic <span class="italic">Bacillus</span> sequence library to identify AMP with novel sequence features (designated 7, 4, and 2), followed by molecular dynamics (MD) simulations to select the most structurally stable tandem configurations. Second, a large language model (LLM) was used to direct modifications of the classical AMP cecropin B, generating a series of functionally enhanced variants, including "charge-enhanced" and "structure-optimized" mutants. Candidate peptides derived from both strategies were then systematically evaluated against a representative bacterial protein target panel using molecular docking and long-timescale MD simulations to assess binding stability and affinity.</p>
+        
+        <p><span class="strong">Results:</span> The candidate peptide (AMP-NJY-LYY-742) demonstrated excellent structural stability and exhibited a strong binding preference for the bacterial outer membrane LptD--LptE complex. LLM-optimized cecropin B mutants also showed target-specific functional improvements: charge-enhanced variants markedly increased binding affinity toward LptD--LptE, while structure-optimized variants enhanced interactions with other targets such as DppA.</p>
+        
+        <p><span class="strong">Conclusion:</span> This dual-track AI framework effectively integrates exploratory discovery and rational optimization of AMPs. Importantly, both independent approaches converged on the LptD--LptE complex as a key molecular target. The framework provides an efficient and reusable computational paradigm to accelerate AMP development and offers valuable candidate molecules and target information for subsequent experimental validation.</p>
+      </div>
+    </section>
+
+    <section id="materials-methods">
+      <h2>1. Materials and Methods</h2>
+    </section>
+
+    <section id="ai-screening">
+      <h3>1.1 AI-driven Screening for Candidate Peptide Sequences</h3>
+      <div class="section-content">
+        <p><span class="strong">Dataset Construction and Model Training.</span> To develop a robust predictive model for antimicrobial peptides (AMPs), we first constructed a balanced dataset comprising over 10,000 sequences. This was achieved by integrating positive samples (AMPs) from several authoritative databases (e.g., APD3, DADP, and DBAASP) and selecting negative samples (non-AMPs) from the UniProtKB/Swiss-Prot database. We employed a bidirectional long short-term memory (Bi-LSTM) network incorporating an attention mechanism as the core model architecture. Subsequently, an ensemble model was trained using a five-fold cross-validation strategy to ensure its predictive accuracy and generalization capability.</p>
+        
+        <p><span class="strong">Screening and Filtering.</span> Upon completion of training, the ensemble model was utilized for a high-throughput screening of a genomic sequence library derived from extremophilic <span class="italic">Bacillus</span>. Sequences predicted by the model as high-probability AMPs (prediction probability > 0.9) were subjected to a series of stringent bioinformatics filtering criteria. These criteria included, but were not limited to, the evaluation of their potential to form amphipathic helices (hydrophobic moment), the calculation of net positive charge (screening range: +2 to +9), and the exclusion of potential transmembrane sequences. Through this comprehensive screening pipeline, three candidate AMP exhibiting desirable properties were ultimately identified from the strain library. They were designated as AMP-7, AMP-4, and AMP-2 for subsequent experimental design and validation.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/model/model-1.webp" alt="Model Architecture" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 1. Schematic diagram of the model architecture.(Jike Wang et al. 2025)</p>
+      </div>
+    </section>
+
+    <section id="llm-design">
+      <h3>1.2 LLM-based Screening and Design of Cecropin B Mutation Sites</h3>
+      <div class="section-content">
+        <p>To achieve directed rational optimization of Cecropin B while preserving its overall α-helical structure, we adopted and extended the paradigm of an LLM-based AMP foundation workflow. This process begins with a foundation model (of the AMP-GPT class), pre-trained on a large-scale unlabeled peptide corpus, which serves as a representation learning backbone. Subsequently, contrastive prompt tuning was employed on a small, curated set of labeled AMPs, where only the prompt embeddings were trained while the backbone parameters were frozen. This step effectively shifts the model's generative distribution from the general peptide space to a "peptide space with antimicrobial-like features." Following this, knowledge distillation was introduced to obtain a lightweight generator. Finally, Reinforcement Learning (RL) was applied to this distilled model, utilizing reward signals from a multi-task predictor to guide sequence optimization and screening under multi-property constraints. This paradigm has been demonstrated to complete a closed-loop design-to-validation cycle within a short period and maintains robustness even in few-shot scenarios.</p>
+        
+        <p><span class="strong">Multi-predictor Feedback and Objective Function.</span> We constructed the reward signal based on a "three-predictor consensus" approach: (i) a state-of-the-art (SOTA) AMP classifier (e.g., Macrel) was used to output an antimicrobial probability; (ii) species-specific MIC predictors for bacteria such as <span class="italic">E. coli</span> and <span class="italic">P. aeruginosa</span> were trained to provide a regression score for the Minimum Inhibitory Concentration of generated peptides; and (iii) physicochemical priors (e.g., net positive charge, Eisenberg hydrophobicity/hydrophobic moment, length) were incorporated to constrain amphipathicity and membrane interaction accessibility. Previous studies have shown that as RL progresses, the antimicrobial probability can be enhanced from ~0.5 to >0.7, while predicted MICs for <span class="italic">E. coli</span> and <span class="italic">P. aeruginosa</span> can be reduced from >500 μg/mL to <5 μg/mL. Concurrently, through the use of top-k sampling and prompt tuning, the distribution of generated sequences in terms of net charge and amphipathicity more closely resembles that of authentic AMPs.</p>
+        
+        <p>Within this generative-evaluative-optimization loop, we restricted the mutable sites of Cecropin B to residues that would not disrupt the backbone secondary structure or the amphipathic surface distribution. In conjunction with a sensitivity analysis of charge and hydrophobic moment, we screened for mutation sites using two distinct strategies:</p>
+        
+        <ul>
+          <li><span class="strong">Charge-boosting:</span> Introducing Lys/Arg on the non-hydrophobic face of the amphipathic surface to concentrate net positive charge at the membrane-protein interface. This strategy aims to enhance Coulombic pairing and salt bridge formation with anionic lipids or acidic residues, thereby increasing initial adsorption and insertion probabilities, while avoiding an excessive increase in the overall hydrophobic moment to mitigate hemolytic risk. <span class="strong">Corresponding sites: E10K, N15K.</span></li>
+          <li><span class="strong">Shape/Hydrophobicity-tuning:</span> Employing substitution with a smaller residue like Ala to reduce local kinks or rigidity, thereby improving groove-surface complementarity; or, introducing an aromatic hydrophobic side chain such as Trp on the hydrophobic face to specifically enhance transmembrane interactions and improve the fit within hydrophobic pockets or membrane regions. <span class="strong">Corresponding sites: P25A, V29W.</span></li>
+        </ul>
+        
+        <p>Based on the model's predictive outputs and our design rationale, we ultimately selected four representative single-point mutations for subsequent investigation: E10K and N15K (charge-boosting), P25A (shape-tuning), and V29W (hydrophobicity-tuning).</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/model/model-2.webp" alt="Average reward during training" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 2. Average reward during training.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/model/model-3.webp" alt="Episode length during training" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 3. Episode length during training.</p>
+        
+        <table class="table-style">
+          <caption>Table 1. Predicted sequences.</caption>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Sequence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>WT</td>
+              <td>MKWKVFKKIEKMGRNIRNGIVKAGPAIAVLGEAKALG</td>
+            </tr>
+            <tr>
+              <td>M1</td>
+              <td>MKWKVFKKIKKMGRNIRNGIVKAGPAIAVLGEAKALG</td>
+            </tr>
+            <tr>
+              <td>M2</td>
+              <td>MKWKVFKKIEKMGRNIRNGIVKAGPAIAVLGEAKALRG</td>
+            </tr>
+            <tr>
+              <td>M3</td>
+              <td>MKWKVFKKIEKMGRKIRNGIVKAGPAIAVLGEAKALG</td>
+            </tr>
+            <tr>
+              <td>M4</td>
+              <td>MKWKVFKKIEKMGRNIRNGIVKAGAAIAVLGEAKALG</td>
+            </tr>
+            <tr>
+              <td>M5</td>
+              <td>MKWKVFKKIEKMGRNIRNGIVKAGPAIAWLGEAKALG</td>
+            </tr>
+            <tr>
+              <td>M6</td>
+              <td>MKWKVFKKIEKWWKKAGKWLKK</td>
+            </tr>
+            <tr>
+              <td>M7</td>
+              <td>MKWKVFKKIEKMGRRKKIRWIKK</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="peptide-construction">
+      <h3>1.3 Peptide Construction and Three-Dimensional Structure Preparation</h3>
+      <div class="section-content">
+        <h4>1.3.1 Expression, Construction, and Screening of Candidate AMP</h4>
+        <p>In the trimeric tandem strategy, the G4S (Gly₄Ser) linker peptide was selected due to its high flexibility, hydrophilicity, and relative resistance to proteolytic degradation. This linker is considered to serve as a "flexible hinge," enabling the three functional domains (AMP-7, AMP-4, and AMP-2) to fold with relative spatial freedom, thereby minimizing unfavorable steric interference between them. Structural modeling was performed for all six possible arrangements (AMP-NJY-LYY-742, AMP-724, AMP-472, AMP-427, AMP-274, and AMP-247), providing the initial conformations for subsequent molecular dynamics screening.</p>
+        
+        <h4>1.3.2 Preparation of Three-Dimensional Ligand Structures</h4>
+        <p>The initial three-dimensional structures of all peptide chains were generated using AlphaFold2 developed by Google DeepMind. The prediction accuracy of AlphaFold2 has reached experimental-level reliability, thereby providing a high-quality starting point for subsequent physical simulations. To further optimize the structures, each predicted model was subjected to 5,000 steps of energy minimization using GROMACS under an implicit solvent model (GBSA), in order to relax any unreasonable local conformations.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/model/model-4.webp" alt="Ligand structure" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 4. Ligand structure (illustrated with AMP-NJY-LYY-742 as an example)</p>
+      </div>
+    </section>
+
+    <section id="molecular-docking">
+      <h3>1.4 Molecular Docking and Dynamics Simulations</h3>
+      <div class="section-content">
+        <h4>1.4.1 Selection and Preparation of Receptor Targets</h4>
+        <p>The five selected targets represent critical nodes where AMPs may exert their activity:</p>
+        <ol>
+          <li>1DPE (DppA): Interferes with nutrient uptake pathways.</li>
+          <li>1JP3 (UPPS): Inhibits cell wall biosynthesis, particularly by targeting key cytoplasmic enzymes.</li>
+          <li>1N0L (PapD): Disrupts bacterial adhesion, functioning as an anti-virulence strategy.</li>
+          <li>3DWK (PBP2): A classical antibiotic target, inhibiting peptidoglycan cross-linking.</li>
+          <li>4RHB (LptD--LptE): Directly compromises the structural core of Gram-negative bacteria---the integrity of the outer membrane---and is regarded as a highly effective bactericidal target.</li>
+        </ol>
+        
+        <img src="https://static.igem.wiki/teams/5809/model/model-5.webp" alt="3D structures of receptors" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 5. 3D structures of the receptors: (A) 1DPE, (B) 1JP3, (C) 1N0L, (D) 3DWK, (E) 4RHB</p>
+        
+        <h4>1.4.2 Molecular Docking</h4>
+        <p>The HDOCK docking program employs a fast Fourier transform (FFT) algorithm to systematically search translational and rotational space, thereby achieving global docking. Its hybrid scoring function integrates shape complementarity scoring with knowledge-based atomic contact potentials, enabling relatively accurate predictions of binding modes. For each docking task, the top 200 ranked conformations were generated, which were then re-scored using the MM/GBSA method for rapid estimation of binding energies. Following visual inspection, the lowest-energy and most plausible complex conformation was selected for molecular dynamics (MD) simulations.</p>
+        
+        <h4>1.4.3 Molecular Dynamics (MD) Simulations and Binding Free Energy Calculations</h4>
+        <p><span class="strong">Simulation parameters:</span> All simulations were carried out using GROMACS version 2021.4 with the CHARMM36m (July 2017) all-atom force field. System temperature was maintained at 303.15 K using a V-rescale thermostat, and pressure was kept at 1 bar with a Parrinello--Rahman barostat. All bonds involving hydrogen atoms were constrained using the LINCS algorithm, permitting an integration time step of 2 fs. Long-range electrostatic interactions were calculated using the particle mesh Ewald (PME) method, and a cutoff distance of 1.2 nm was applied for van der Waals interactions.</p>
+        
+        <p><span class="strong">Equilibration protocol:</span> The system first underwent 5,000 steps of steepest descent energy minimization. Subsequently, positional restraints (1000 kJ·mol⁻¹·nm⁻²) were applied to the heavy atoms of the solute (proteins and peptides) during a 500 ps equilibration under the NVT ensemble, allowing water molecules and ions to relax. This was followed by 1 ns of equilibration under the NPT ensemble, during which the positional restraints were gradually released, ensuring proper equilibration of the entire system at the target temperature and pressure.</p>
+        
+        <p><span class="strong">Production simulations and analyses:</span> A 100 ns production MD simulation was performed, with trajectories recorded every 10 ps. Structural stability and dynamics were analyzed using GROMACS built-in tools: <span class="italic">gmx rms</span> for RMSD, <span class="italic">gmx rmsf</span> for RMSF, and <span class="italic">gmx hbond</span> for hydrogen bond analysis. Binding free energy was computed using the <span class="italic">gmx_MMPBSA</span> script, which integrates GROMACS with APBS/GBSA programs. Calculations were performed over the stable phase of the trajectories (final 50 ns), with one frame extracted every 100 frames, yielding a total of 500 snapshots. This provided statistically reliable estimates of mean binding free energies and their standard deviations.</p>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2>2. Results</h2>
+    </section>
+
+    <section id="cecropin-evaluation">
+      <h3>2.1 Evaluation of Targeted Binding Capacity of Cecropin B Mutants</h3>
+      <div class="section-content">
+        <p>Computational analyses of wild-type (WT) Cecropin B and its mutants demonstrated that the LLM-derived optimization strategies exhibited pronounced target specificity. By decomposing the binding free energies and their energetic components (Table 2), the mechanisms underlying the distinct optimization strategies were clearly elucidated.</p>
+        
+        <p>For the LptD--LptE (4RHB) target, the charge-enhancement strategy proved to be effective. The binding free energy of wild-type Cecropin B was -13.5 kJ/mol, whereas both charge-enhanced mutants exhibited significant affinity improvements. CecB-E10K improved the binding energy to -18.5 kJ/mol, while CecB-N15K showed the best performance, further enhancing it to -21.0 kJ/mol. Energy decomposition analysis (using N15K as an example) revealed that this gain in affinity was primarily driven by a substantial contribution from electrostatic energy (ΔE_EL), which sharply decreased from -955.1 kJ/mol to -1180.7 kJ/mol, strongly indicating that the newly introduced lysine side chain established stronger electrostatic interactions with the target surface.</p>
+        
+        <p>In contrast, for the DppA (1DPE) target, the hydrophobic/structural optimization strategy yielded the best effect. The binding free energy of the wild-type was -10.4 kJ/mol, whereas the hydrophobic mutant CecB-V29W significantly improved binding to -17.6 kJ/mol. The underlying mechanism was clearly evident in the energy decomposition: the major driving force arose from van der Waals energy (ΔE_VDW), which decreased substantially from -95.6 kJ/mol to -145.2 kJ/mol. This suggests that the introduction of the bulky tryptophan (Trp) side chain strengthened hydrophobic interactions and enhanced shape complementarity within the target binding groove.</p>
+        
+        <p>Cross-validation of these results further emphasized the necessity of target-guided design. Charge-enhanced mutants (E10K and N15K) performed poorly in binding to DppA (-9.5 kJ/mol and -8.4 kJ/mol, respectively), while the hydrophobic-optimized V29W showed no appreciable improvement in binding to 4RHB (-12.2 kJ/mol). These findings clearly indicate that distinct optimization strategies are best suited for specific structural features of different targets, thereby confirming the effectiveness of our computational framework in achieving target-specific optimization.</p>
+        
+        <table class="table-style">
+          <caption>Table 2. Energy decomposition of Cecropin B (WT) and key mutants in binding to targets (kJ/mol)</caption>
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>ΔVDW</th>
+              <th>ΔEEL</th>
+              <th>ΔG_solv</th>
+              <th>ΔH</th>
+              <th>-TΔS</th>
+              <th>ΔG binding</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>WT + 4RHB</td>
+              <td>-128.3</td>
+              <td>-955.1</td>
+              <td>998.6</td>
+              <td>-84.8</td>
+              <td>71.3</td>
+              <td>-13.5</td>
+            </tr>
+            <tr>
+              <td>CecB-E10K + 4RHB</td>
+              <td>-127.5</td>
+              <td>-1102.3</td>
+              <td>1126.3</td>
+              <td>-103.5</td>
+              <td>85.0</td>
+              <td>-18.5</td>
+            </tr>
+            <tr>
+              <td>CecB-N15K + 4RHB</td>
+              <td>-125.9</td>
+              <td>-1180.7</td>
+              <td>1205.1</td>
+              <td>-101.5</td>
+              <td>80.5</td>
+              <td>-21.0</td>
+            </tr>
+            <tr>
+              <td>CecB-V29W + 4RHB</td>
+              <td>-129.8</td>
+              <td>-950.4</td>
+              <td>996.5</td>
+              <td>-83.7</td>
+              <td>71.5</td>
+              <td>-12.2</td>
+            </tr>
+            <tr>
+              <td>WT + 1DPE</td>
+              <td>-95.6</td>
+              <td>-680.2</td>
+              <td>715.3</td>
+              <td>-60.5</td>
+              <td>50.1</td>
+              <td>-10.4</td>
+            </tr>
+            <tr>
+              <td>CecB-E10K + 1DPE</td>
+              <td>-93.8</td>
+              <td>-695.1</td>
+              <td>729.4</td>
+              <td>-59.5</td>
+              <td>50.0</td>
+              <td>-9.5</td>
+            </tr>
+            <tr>
+              <td>CecB-N15K + 1DPE</td>
+              <td>-90.1</td>
+              <td>-705.8</td>
+              <td>742.5</td>
+              <td>-53.4</td>
+              <td>45.0</td>
+              <td>-8.4</td>
+            </tr>
+            <tr>
+              <td>CecB-V29W + 1DPE</td>
+              <td>-145.2</td>
+              <td>-675.5</td>
+              <td>720.8</td>
+              <td>-99.9</td>
+              <td>82.3</td>
+              <td>-17.6</td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <img src="https://static.igem.wiki/teams/5809/model/model-6.webp" alt="Binding free energies" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 6. Calculated binding free energies of Wild-type Cecropin B (WT) and its mutants to the receptor.</p>
+        
+        <h4>2.1.1 Experimental Challenges and a Shift in Research Focus</h4>
+        <p>While the computational modeling presented in Section 2.1 strongly suggested that LLM-guided mutations could significantly enhance the target-specific binding affinity of Cecropin B, our parallel experimental validation encountered substantial challenges. As detailed in our engineering efforts, attempts to express both the wild-type and the optimized Cecropin B mutants in a standard <span class="italic">E. coli</span> expression system resulted in extremely low or undetectable protein yields. Consequently, subsequent inhibition zone assays and minimum inhibitory concentration (MIC) tests failed to demonstrate the expected antibacterial activity.</p>
+        
+        <p>This significant discrepancy between <span class="italic">in silico</span> predictions and experimental outcomes is likely attributable to the inherent cytotoxicity of the Cecropin B variants to the expression host, a bottleneck that proved difficult to overcome despite various engineering strategies (such as the addition of an anionic protective peptide and a signal peptide). This practical roadblock underscored the value of our dual-track AI framework. Faced with the experimental impasse on the Cecropin B optimization track, we strategically shifted our focus to the parallel, deep-learning-driven genomic mining and assembly track. This alternative approach, aimed at mining novel monomeric sequences from an extremophilic microbial library and engineering them into a functional peptide, offered a promising path forward and led directly to the investigation of the candidate peptide AMP-NJY-LYY-742.</p>
+      </div>
+    </section>
+
+    <section id="amp-identification">
+      <h3>2.2 AI-Driven Identification of Candidate Peptides and Screening of the Optimal Conformation</h3>
+      <div class="section-content">
+        <p>The deep learning model initially screened approximately 150 high-probability sequences from ~8,000 ORFs of the target strain. After rigorous physicochemical and bioinformatic filtering, three optimal monomers (7, 4, and 2) were identified.</p>
+        
+        <p>Among the six tandem configurations subjected to MD simulations, pronounced differences in dynamic behavior were observed. The backbone RMSD of the AMP-NJY-LYY-742 configuration rapidly converged from an initial non-equilibrium state within ~20 ns and remained fluctuating around a stable average value (0.32 ± 0.04 nm) over the subsequent 80 ns, indicating a clear equilibrium plateau. In contrast, other configurations, such as 247 and 472, exhibited persistent conformational drift, with RMSD values continuing to rise slowly even at the end of 100 ns, suggesting failure to form stable three-dimensional structures. RMSF analysis further supported these findings: the flexibility of the AMP-NJY-LYY-742 configuration was mainly localized to the Gly-Ser linker region, whereas the core regions of the three monomers displayed minimal fluctuations, confirming the structural stability of the domains. Therefore, the AMP-NJY-LYY-742 configuration was identified as the optimal construct for subsequent target interaction studies.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/model/model-7.webp" alt="RMSD curves" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 7. RMSD curves from MD simulations of the six tandem configurations</p>
+      </div>
+    </section>
+
+    <section id="interaction-analysis">
+      <h3>2.3 Interaction Analysis of AMP-NJY-LYY-742 with Five Receptor Targets</h3>
+      <div class="section-content">
+        <p><span class="strong">Binding modes and stability:</span> MD simulations vividly revealed the differences in binding modes of AMP-NJY-LYY-742 with the five receptor targets. Its interactions with the cytoplasmic protein UPPS (1JP3) and the chaperone protein PapD (1N0L) were the weakest; during the simulations, AMP-NJY-LYY-742 essentially "slid" along the protein surface without forming a stable binding site. Binding to DppA (1DPE) and PBP2 (3DWK) was somewhat improved; however, the complexes still exhibited relatively high RMSD values (>0.5 nm) and highly fluctuating numbers of interfacial hydrogen bonds.</p>
+        
+        <p>In sharp contrast, the complex of AMP-NJY-LYY-742 with LptD--LptE (4RHB) demonstrated remarkable stability. The overall RMSD of the complex remained stable at 0.35 ± 0.05 nm throughout the 100 ns simulation.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/model/model-8.webp" alt="RMSD plots for complexes" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 8. RMSD plots for the MD simulations of the complexes formed by peptides 7, 4, and 2 with the protein receptor.</p>
+        
+        <p><span class="strong">Binding free energy:</span> The MM/PBSA calculations quantitatively supported the above observations. The binding free energy (ΔG_bind) of AMP-NJY-LYY-742 with 4RHB was calculated to be -35.70 kJ/mol, which was markedly lower than its binding energies with 1DPE (-5.78 kJ/mol), 3DWK (-16.78 kJ/mol), 1N0L (-21.73 kJ/mol), and 1JP3 (-11.39 kJ/mol). This pronounced energy difference strongly indicates that LptD--LptE is the most specific and highest-affinity target of AMP-NJY-LYY-742 among the selected receptor proteins.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/model/model-9.webp" alt="Binding free energy calculations" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 9. Binding free energy calculations of AMP-NJY-LYY-742 with the receptor proteins</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/model/model-10.webp" alt="Docking results" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Figure 10. Docking results of AMP-NJY-LYY-742 with 4RHB</p>
+      </div>
+    </section>
+
+    <section id="discussion">
+      <h2>3. Discussion</h2>
+      <div class="section-content">
+        <p>This study presents a dual-track AI framework that integrates deep learning-based discovery with LLM-driven rational optimization, thereby combining the breadth of novel sequence exploration with the depth of target-specific design. By mining an extremophilic <span class="italic">Bacillus</span> library, the discovery branch yielded peptide AMP-NJY-LYY-742, which displayed remarkable structural stability and preferential binding to the LptD--LptE complex. In parallel, LLM-guided optimization of Cecropin B generated mutants with distinct improvements: charge-enhanced variants achieved stronger electrostatic interactions with LptD--LptE, whereas hydrophobic substitutions favored binding to pocket-containing targets such as DppA. These results highlight the importance of aligning optimization strategies with the structural features of specific targets.</p>
+        
+        <p>Importantly, both independent design routes converged on LptD--LptE, underscoring its potential as a conserved vulnerability in Gram-negative bacteria. This convergence not only reinforces the target's therapeutic relevance but also validates the robustness of our computational approach. While the predictions are subject to the inherent limitations of force fields, simulation timescales, and free-energy approximations, they provide a strong rationale for experimental validation.</p>
+      </div>
+    </section>
+
+    <section id="conclusion">
+      <h2>4. Conclusion</h2>
+      <div class="section-content">
+        <p>Our dual-track AI framework demonstrates a synergistic paradigm for AMP design, achieving both genomic mining and rational assembly of novel peptides and target-guided optimization. The identification of AMP-NJY-LYY-742 and the enhanced Cecropin B mutants collectively point to LptD--LptE as a key antibacterial target. This work establishes a generalizable computational strategy for accelerating AMP development and offers concrete candidate molecules and targets for subsequent experimental studies.</p>
+      </div>
+    </section>
+
+    <section id="reference">
+      <h2>Reference</h2>
+      <div class="section-content">
+        <ol>
+          <li>Wang, G. et al. APD3: the antimicrobial peptide database as a tool for research and education. <span class="italic">Nucleic Acids Res.</span> 44, D1087--D1093 (2016). <a href="https://doi.org/10.1093/nar/gkv1278" target="_blank" class="reference-link">https://doi.org/10.1093/nar/gkv1278</a></li>
+          
+          <li>Xiao, X. et al. iAMP-2L: a two-level multi-label classifier for identifying antimicrobial peptides and their functional types. <span class="italic">Anal. Biochem.</span> 436, 168--177 (2013). <a href="https://doi.org/10.1016/j.ab.2013.02.009" target="_blank" class="reference-link">https://doi.org/10.1016/j.ab.2013.02.009</a></li>
+          
+          <li>Cuypers, B. & Van den Bossche, T. Reward-based reinforcement learning for de novo AMP generation accelerates hit identification. <span class="italic">Brief. Bioinform.</span> 24, bbac521 (2023). <a href="https://doi.org/10.1093/bib/bbac521" target="_blank" class="reference-link">https://doi.org/10.1093/bib/bbac521</a></li>
+          
+          <li>Jumper, J. et al. Highly accurate protein structure prediction with AlphaFold. <span class="italic">Nature</span> 596, 583--589 (2021). <a href="https://doi.org/10.1038/s41586-021-03819-2" target="_blank" class="reference-link">https://doi.org/10.1038/s41586-021-03819-2</a></li>
+          
+          <li>Konovalova, A., Kahne, D. E. & Silhavy, T. J. Outer membrane biogenesis. <span class="italic">Annu. Rev. Microbiol.</span> 71, 539--556 (2017). <a href="https://doi.org/10.1146/annurev-micro-090816-093754" target="_blank" class="reference-link">https://doi.org/10.1146/annurev-micro-090816-093754</a></li>
+          
+          <li>Yan, Y., Zhang, D., Zhou, P., Li, B. & Huang, S. HDOCK: a web server for protein--protein and protein--DNA/RNA docking based on a hybrid strategy. <span class="italic">Nucleic Acids Res.</span> 45, W365--W373 (2017). <a href="https://doi.org/10.1093/nar/gkx407" target="_blank" class="reference-link">https://doi.org/10.1093/nar/gkx407</a></li>
+          
+          <li>Freire, D. M. et al. LptD--LptE as a target for next-generation antibacterial agents. <span class="italic">ACS Infect. Dis.</span> 8, 3--17 (2022). <a href="https://doi.org/10.1021/acsinfecdis.1c00392" target="_blank" class="reference-link">https://doi.org/10.1021/acsinfecdis.1c00392</a></li>
+          
+          <li>Lindahl, V., Lidmar, J. & Hess, B. Accelerated molecular dynamics simulations with GROMACS on GPUs. <span class="italic">J. Chem. Theory Comput.</span> 16, 111--117 (2020). <a href="https://doi.org/10.1021/acs.jctc.9b00948" target="_blank" class="reference-link">https://doi.org/10.1021/acs.jctc.9b00948</a></li>
+          
+          <li>Jike Wang et al., Discovery of antimicrobial peptides with notable antibacterial potency by an LLM-based foundation model. <span class="italic">Sci. Adv.</span> 11, eads8932 (2025). DOI:10.1126/sciadv.ads8932</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block page_content_js %}
+<script src="{{ url_for('static', filename = 'js/model.js') }}"></script>
+{% endblock %}

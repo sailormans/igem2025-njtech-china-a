@@ -1,0 +1,230 @@
+{% extends "layout.html" %}
+
+{% block title %}{% endblock %}
+
+{% block page_content_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename = 'css/home.css') }}">
+{% endblock %}
+
+{% block page_content %}
+<div class="home">
+  <div class="hero-bg mb-5">
+    <section id="hero" class="hero-section d-flex flex-column flex-md-row align-items-center position-relative"
+      style="opacity: 0;">
+      <div class="hero-content">
+        <div class="">
+          <h1 class="dressing fw-bold">PetPeptide Antibacterial Dressing</h1>
+        </div>
+        <p class="mb-3 seq">
+          <span id="typed-span" class="typed-span"></span>
+        </p>
+      </div>
+      <div class="hero-bg-wrapper position-absolute bottom-0 left-0 w-md-75">
+        <img src="https://static.igem.wiki/teams/5809/home/hero/hero-img.webp" alt="Hero Image" class="img-fluid">
+      </div>
+    </section>
+  </div>
+
+  <section class="about mb-5">
+    <div class="about__wrapp">
+      <div class="about__img">
+        <div class="pd-img">
+          <img src="https://static.igem.wiki/teams/5809/home/about/about-img.webp" alt="About Image">
+        </div>
+      </div>
+      <div class="about__txt">
+        <h2 class="section-title">abo<span class="stroke">ut</span>
+          <div class="section-title__square anime-svg">
+            <svg width="128" height="128" viewBox="0 0 128 128">
+              <filter id="displacementFilter">
+                <feTurbulence type="turbulence" numOctaves="2" baseFrequency="0" result="turbulence" />
+                <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="1" xChannelSelector="R"
+                  yChannelSelector="G" />
+              </filter>
+              <polygon points="64 128 8.574 96 8.574 32 64 0 119.426 32 119.426 96" fill="currentColor" />
+            </svg>
+          </div>
+        </h2>
+        <p class="about__p">With limited options for reimbursable drugs in the pet sector,
+          pet owners are under considerable economic strain.
+          Meanwhile, the overuse of antibiotics has fostered bacterial drug resistance,
+          and when combined with drug-resistant bacterial infections,
+          it makes pets highly susceptible to bacterial infections after injury.
+          This not only prolongs the treatment cycle and drives up treatment costs
+          but can even lead to pet deaths in severe cases.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="message-content mb-5">
+    <div class="container py-5 position-relative d-flex justify-content-center">
+      <div class="w-100">
+        <div class="msg-wrapper">
+          <h1 class="first-message">we are committed to designing a product</h1>
+
+          <div class="msg-text-scroll" style="clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%)">
+            <div class="bg-light-brown p-3">
+              <h2 class="text-red-brown">Antimicrobial Dressing</h2>
+            </div>
+          </div>
+
+          <h1 class="second-message">
+            "Antimicrobial Peptides Protective System".
+          </h1>
+        </div>
+
+        <div class="d-flex justify-content-center mt-5 mt-md-5">
+          <div class="px-4 overflow-hidden text-center">
+            <p style="font-size: 24px;">
+              We are dedicated to creating an Antimicrobial Dressing, 
+              namely the "Antimicrobial Peptides Protective System", 
+              to tackle the multifaceted challenges posed by bacterial infections 
+              in pets amid the booming pet-keeping trend worldwide.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits mb-5">
+    <div class="content">
+      <h2 class="section-title">benef<span class="stroke">its</span>
+        <span class="section-title__square"></span>
+      </h2>
+
+      <ul class="benefits__list">
+        <li class="benefits__item">
+          <img src="https://static.igem.wiki/teams/5809/home/benefits/benefit-1.webp" class="benefits__num" data-speed="-200" />
+          <p class="benefits__p">Low tendency to induce drug resistance
+          </p>
+        </li>
+        <li class="benefits__item">
+          <img src="https://static.igem.wiki/teams/5809/home/benefits/benefit-2.webp" class="benefits__num" data-speed="-150" />
+          <p class="benefits__p">Rapid onset of action
+          </p>
+        </li>
+        <li class="benefits__item">
+          <img src="https://static.igem.wiki/teams/5809/home/benefits/benefit-3.webp" class="benefits__num" data-speed="-150" />
+          <p class="benefits__p">Broad-spectrum antibacterial activity
+          </p>
+        </li>
+        <li class="benefits__item">
+          <img src="https://static.igem.wiki/teams/5809/home/benefits/benefit-4.webp" class="benefits__num" data-speed="-150" />
+          <p class="benefits__p">Effective against multidrug-resistant bacteria
+          </p>
+        </li>
+        <li class="benefits__item">
+          <img src="https://static.igem.wiki/teams/5809/home/benefits/benefit-5.webp" class="benefits__num" data-speed="-110" />
+          <p class="benefits__p">Good biocompatibility & low residue
+          </p>
+        </li>
+        <li class="benefits__item">
+          <img src="https://static.igem.wiki/teams/5809/home/benefits/benefit-6.webp" class="benefits__num" data-speed="-200" />
+          <p class="benefits__p">Wide sources & synthetic accessibility
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="Overview-of-principles mb-5">
+    <div class="title">
+      <h2>Overview of Principles</h2>
+      <span>Hover to view the image</span>
+    </div>
+    <div class="principles-content">
+      <div class="principles-item">
+        <div class="item">
+          <div class="imgbg">
+            <img src="https://static.igem.wiki/teams/5809/home/overview-of-principles/principles-item-1.webp" alt="">
+          </div>
+          <div class="desc">
+            <p>Cationic AMPs interact with bacterial membrane, forming pores to kill bacteria.</p>
+          </div>
+        </div>
+        <div class="smallTitle">
+          <span>Formation of membrane pores</span>
+        </div>
+      </div>
+      <div class="principles-item">
+        <div class="item">
+          <div class="imgbg">
+            <img src="https://static.igem.wiki/teams/5809/home/overview-of-principles/principles-item-2.webp" alt="">
+          </div>
+          <div class="desc">
+            <p>AMPs penetrate bacterial membrane to target cellular processes.</p>
+          </div>
+        </div>
+        <div class="smallTitle">
+          <span>Membrane permeation</span>
+        </div>
+      </div>
+      <div class="principles-item">
+        <div class="item">
+          <div class="imgbg">
+            <img src="https://static.igem.wiki/teams/5809/home/overview-of-principles/principles-item-3.webp" alt="">
+          </div>
+          <div class="desc">
+            <p>Some AMPs penetrate via self-promoted uptake, targeting key processes.</p>
+          </div>
+        </div>
+        <div class="smallTitle">
+          <span>Self-promotion and intake</span>
+        </div>
+      </div>
+      <div class="principles-item">
+        <div class="item">
+          <div class="imgbg">
+            <img src="https://static.igem.wiki/teams/5809/home/overview-of-principles/principles-item-4.webp" alt="">
+          </div>
+          <div class="desc">
+            <p>Mammalian membranes resist AMPs due to zwitterionic phospholipids and cholesterol.</p>
+          </div>
+        </div>
+        <div class="smallTitle">
+          <span>Mammalian membrane resistance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="videoAnimation mb-5">
+    <div class="video">
+      <span data-speed="-300">p</span>
+      <span data-speed="100">r</span>
+      <span data-speed="300">o</span>
+      <span data-speed="-300">m</span>
+      <span data-speed="350">o</span>
+      <span data-speed="200">t</span>
+      <span data-speed="-310">i</span>
+      <span data-speed="200">o</span>
+      <span data-speed="-340">n</span>
+      <p class="span-margin"></p>
+      <span data-speed="-100">v</span>
+      <span data-speed="350">i</span>
+      <span data-speed="-300">d</span>
+      <span data-speed="200">e</span>
+      <span data-speed="-200">o</span>
+    </div>
+    <section class="vd-pin-section pb-5">
+      <div class="video-box">
+        <iframe title="NJTECH-CHINA-A: E. coli expresses CecB for use in pet antibacterial dressings (2025) - Project Promotion [English]" width="100%" height="500px" src="https://video.igem.org/videos/embed/fjkPXTtos6xDykfxdriUiX"  sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0px;"></iframe>
+        <div class="abs-center scale-wrapper" id="video-overlay">
+          <img src="https://static.igem.wiki/teams/5809/home/videoanimation/circle-text.svg" alt="" class="spin-circle" />
+          <div class="play-btn">
+            <img src="https://static.igem.wiki/teams/5809/home/videoanimation/play.svg" alt="" class="play-icon" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block page_content_js %}
+<script src="{{ url_for('static', filename = 'utils/typed/typed.umd.js') }}"></script>
+<script src="{{ url_for('static', filename = 'utils/anime/anime.iife.min.js') }}"></script>
+<script src="{{ url_for('static', filename = 'js/index.js') }}"></script>
+{% endblock %}

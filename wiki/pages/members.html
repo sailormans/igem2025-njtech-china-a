@@ -1,0 +1,1046 @@
+{% extends "layout.html" %}
+
+{% block title %}Meet Our Team |{% endblock %}
+
+{% block page_content_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename = 'css/members.css') }}">
+{% endblock %}
+
+{% block page_content %}
+
+<div class="members container-fluid p-0">
+  <!-- 顶部横幅区域 -->
+  <div class="top-banner" style="background-color: #BED4EB; padding: 25px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); border-radius: 12px; margin-bottom: 30px;">
+    <div class="d-flex flex-wrap " style="position: relative; overflow: hidden; border-radius: 8px;">
+      <div class="member-left" style="background-color: #BED4EB; flex: 1; min-width: 200px; padding: 25px; display: flex; align-items: flex-end; justify-content: flex-start; transition: transform 0.3s ease;">
+        <img src="https://static.igem.wiki/teams/5809/members/banner-left-text.webp" alt="Team Title" style="max-width: 100%; height: auto; object-fit: contain; margin: 0; padding: 0;">
+      </div>
+      <div class="member-right align-items-center" style="flex: 3; min-width: 300px; padding: 25px; transition: transform 0.3s ease;">
+        <img src="https://static.igem.wiki/teams/5809/members/team-member-1.webp" alt="Team Members" class="img-fluid w-100 h-100" style="object-fit: cover; border-radius: 0 8px 8px 0;">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 主体布局：侧边栏 + 内容区 -->
+  <div class="row" style="margin-left: 0;margin-right: 0;">
+    <!-- 侧边栏 -->
+    <div class="col-md-2 sidebar text-center">
+      <h4 class="mb-2" style="color: #FFFFFF;">Team Members</h4>
+      <ul>
+        <li class="active"><a data-target="#wet-lab">Wet Lab</a></li>
+        <li><a data-target="#dry-lab">Dry Lab</a></li>
+        <li><a data-target="#human-practice">Human Practice</a></li>
+        <li><a data-target="#Adviser">Adviser</a></li>
+      </ul>
+      <img src="https://static.igem.wiki/teams/5809/members/sidebar-build.svg"
+        style="position: absolute; bottom: 0; left: 0; width: 100%; height: auto;">
+      <img src="https://static.igem.wiki/teams/5809/members/sidebar-cat.svg"
+        style="position: absolute; bottom: .6875rem; left: .625rem;width: 60%; height: auto; ">
+    </div>
+
+    <!-- 内容区 -->
+    <div id="content-area" class="col-md-10 pt-4 pb-4 pl-4 pr-0" style="overflow-y: auto;">
+      <!-- Wet Lab 区域 -->
+      <section id="wet-lab">
+        <h3 class="text-center mb-4 pt-1 pb-1" style="background-color: #E7D099; border-radius: 6px;">Wet Lab</h3>
+        <div class="row row-cols-2 row-cols-md-4 g-4" style="margin-left: 0;margin-right: 0;">
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/heyu-liu.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/heyu-liu.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">HeYu Liu</h5>
+                    <hr class="divider">
+                    <p class="description">Hello everyone, it's a pleasure to compete with everyone and I hope everyone
+                      can have good results</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/lei-chen.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/lei-chen.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Lei Chen</h5>
+                    <hr class="divider">
+                    <p class="description">Hello everyone, I’m Chen Lei, majoring in Pharmaceutical Engineering. </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/qitao-hu.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/qitao-hu.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Qitao Hu</h5>
+                    <hr class="divider">
+                    <p class="description">Be a salted fish with no dreams.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/hongjian-chen.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/hongjian-chen.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">HongJian Chen</h5>
+                    <hr class="divider">
+                    <p class="description">Engineering is the foundation of civilization; gene editing is the future.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/mingjie.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/mingjie.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Mingjie</h5>
+                    <hr class="divider">
+                    <p class="description">I'm very glad to participate in this competition and hope to achieve good
+                      results！</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/jingwei-wu.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/jingwei-wu.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Jingwei Wu</h5>
+                    <hr class="divider">
+                    <p class="description">Hello everyone, my name is Jingwei Wu. I'm very glad to join NJtech-China-A.
+                      I hope to learn more knowledge through iGEM. </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/yu-wang.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/yu-wang.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Yu Wang</h5>
+                    <hr class="divider">
+                    <p class="description">Hello everyone, I'm Wang Yu from the NJT-A team. I'm very honored to be a
+                      member of it. I'm an open-minded, positive and sunny person.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/qinwen-shi.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/qinwen-shi.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Qinwen Shi</h5>
+                    <hr class="divider">
+                    <p class="description">My name is Wendy,and I’m passionate about reading and swimming.My personal
+                      motto is “Believe you can,and you are halfway.”</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/yongqiang-tang.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/yongqiang-tang.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Yongqiang Tang</h5>
+                    <hr class="divider">
+                    <p class="description">It’s a pleasure to join iGEM and work with all of you to explore and advance
+                      synthetic biology. I hope our research and efforts can contribute to the greater good.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/jiahui-yang.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/jiahui-yang.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">JiaHui Yang</h5>
+                    <hr class="divider">
+                    <p class="description">Running water does not strive to be the first; it strives to flow
+                      ceaselessly.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/lamei-lu.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/lamei-lu.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Lamei Lu</h5>
+                    <hr class="divider">
+                    <p class="description">Hello! I'm Lu Lamei from Nanjing Tech University, a sophomore majoring in
+                      Bioengineering.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/zhang-yutong.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/zhang-yutong.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Zhang Yutong</h5>
+                    <hr class="divider">
+                    <p class="description">Hello everyone, I'm Zhang Yutong, majoring in Bioengineering . Fascinated by
+                      biological innovation's potential in healthcare and environmental protection, I'll contribute
+                      steadily in the team and look forward to exchanging ideas with partners from various fields to
+                      explore biotech's charm.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/xin-wang.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/xin-wang.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Xin Wang</h5>
+                    <hr class="divider">
+                    <p class="description">Sow nothing, reap nothing</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/xun-ding.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/xun-ding.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Xun Ding</h5>
+                    <hr class="divider">
+                    <p class="description">Hello everyone! My name is Xun Ding, and I am majoring in Biological
+                      Engineering at Nanjing Tech University. I wish all of you can shine with your own brilliance in
+                      the field of life sciences!</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/entong-zhu.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/entong-zhu.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Entong Zhu</h5>
+                    <hr class="divider">
+                    <p class="description">Strive for excellence, aim for the top.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/qing-si.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/qing-si.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Qing Si</h5>
+                    <hr class="divider">
+                    <p class="description">My motto is: "Strive not to be a success, but rather to be of value." It
+                      reminds me to focus on contributing to others and growing continuously, instead of just chasing
+                      personal achievements. I’m excited to connect with you all and learn from each other!</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/yuyang-tian.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/yuyang-tian.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">YuYang Tian</h5>
+                    <hr class="divider">
+                    <p class="description">Solo and cheerful</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/kaile-liu.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/kaile-liu.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">KaiLe Liu</h5>
+                    <hr class="divider">
+                    <p class="description">If I have it, it’s my fortune. If I don’t have it, it’s my destiny.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+                    <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/wetlab/xiaowen-wang.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/wetlab/xiaowen-wang.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">xiaowen-wang</h5>
+                    <hr class="divider">
+                    <p class="description">This is one of my favorite things to say: “So what?” — because science is all about asking the next question.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dry Lab 区域 -->
+      <section id="dry-lab" class="mt-5">
+        <h3 class="text-center mb-4 pt-1 pb-1" style="background-color: #E7D099; border-radius: 6px;">Dry Lab</h3>
+        <div class="row row-cols-2 row-cols-md-4 g-4" style="margin-left: 0;margin-right: 0;">
+          <!-- 内容卡片 -->
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/drylab/zeyu-yan.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/drylab/zeyu-yan.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Zeyu Yan</h5>
+                    <hr class="divider">
+                    <p class="description">I am Yan Zeyu, class of 2023, interested in bioinformatics, and I can play
+                      GROMACS. </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/drylab/zhonglin-wang.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/drylab/zhonglin-wang.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Zhonglin Wang</h5>
+                    <hr class="divider">
+                    <p class="description">Hear thunder in silence,see prosperity in colorlessness.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/drylab/chen-zhu.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/drylab/chen-zhu.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Chen Zhu</h5>
+                    <hr class="divider">
+                    <p class="description">May this journey finally reach the stars.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/drylab/jianglin-zeng.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/drylab/jianglin-zeng.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Jianglin Zeng</h5>
+                    <hr class="divider">
+                    <p class="description">But poetry, beauty, romance, love, these are what we stay alive for.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/drylab/chengxu-huang.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/drylab/chengxu-huang.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Chengxu Huang</h5>
+                    <hr class="divider">
+                    <p class="description">My name is Huang Chengxu, and I enjoy playing basketball.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/drylab/yongye-wu.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/drylab/yongye-wu.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Yongye Wu</h5>
+                    <hr class="divider">
+                    <p class="description">If you look the right way, you can see that the whole world is a garden.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/drylab/youtianyi.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/drylab/youtianyi.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">YouTianyi</h5>
+                    <hr class="divider">
+                    <p class="description">Stay hungry, stay foolish.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Human Practice 区域 -->
+      <section id="human-practice" class="mt-5">
+        <h3 class="text-center mb-4 pt-1 pb-1" style="background-color: #E7D099; border-radius: 6px;">Human Practice
+        </h3>
+        <div class="row row-cols-2 row-cols-md-4 g-4" style="margin-left: 0;margin-right: 0;">
+          <!-- 内容卡片 -->
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/hp/yining-yang.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/hp/yining-yang.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Yining Yang</h5>
+                    <hr class="divider">
+                    <p class="description">Know your shortcomings and forge ahead, look at the distant mountains and
+                      practice.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/hp/yixuan-zhang.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/hp/yixuan-zhang.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Yixuan Zhang</h5>
+                    <hr class="divider">
+                    <p class="description">I have a cute kitten.I love my kitten very much.He loves me too.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/hp/olivia-yan.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/hp/olivia-yan.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Olivia Yan</h5>
+                    <hr class="divider">
+                    <p class="description">I'm Olivia Yan from the Department of Architecture. I enjoy English debate,
+                      art and design, fitness, photography, and traveling.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/hp/xiaoyu-tao.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/hp/xiaoyu-tao.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Xiaoyu Tao</h5>
+                    <hr class="divider">
+                    <p class="description">I’m a sophomore majoring in Pharmaceutical Engineering at NJTech，a member of
+                      the HP team in our iGEM project group.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/hp/yutong-zheng.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/hp/yutong-zheng.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Yutong Zheng</h5>
+                    <hr class="divider">
+                    <p class="description">I am a member of NJTECH-CHINA-A HP of Nanjing Tech University. I established
+                      deep friendships with other group members and explored life sciences together.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/hp/zhang-yukun.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/hp/zhang-yukun.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Zhang yukun</h5>
+                    <hr class="divider">
+                    <p class="description">I am an undergraduate at Nanjing Tech University. I harbor a profound passion
+                      for biosynthesis, frequently engaging in in-depth discussions with peers . </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/hp/xiaofan-weng.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/hp/xiaofan-weng.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Xiaofan Weng</h5>
+                    <hr class="divider">
+                    <p class="description">Where there is a will there is a way.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/hp/liu-qinhang.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/hp/liu-qinhang.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Liu QinHang</h5>
+                    <hr class="divider">
+                    <p class="description">This is a brief description about the team member, showcasing their role or
+                      background.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/hp/ye-chengyan.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/hp/ye-chengyan.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Ye Chengyan</h5>
+                    <hr class="divider">
+                    <p class="description">Ye Chengyan, Class of 2024. Hobbies include photography and music, and I can
+                      play the piano</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Adviser 区域 -->
+      <section id="Adviser" class="mt-5">
+        <h3 class="text-center mb-4 pt-1 pb-1" style="background-color: #E7D099; border-radius: 6px;">Adviser</h3>
+        <div class="row row-cols-2 row-cols-md-4 g-4" style="margin-left: 0;margin-right: 0;">
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/adviser/wenjing-shuai.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/adviser/wenjing-shuai.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">WenJing Shuai</h5>
+                    <hr class="divider">
+                    <p class="description">Hello everyone! I'm Wenjing Shuai, a master's candidate under the guidance of
+                      Professor JiangLing at Nanjing Tech University. </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/adviser/yuetong-fu.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/adviser/yuetong-fu.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">YueTong Fu</h5>
+                    <hr class="divider">
+                    <p class="description">I am Fu Yuetong, a master's student at Nanjing University of Technology,
+                      currently engaged in research on antimicrobial peptides. </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/adviser/jingyang-sun.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/adviser/jingyang-sun.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Jingyang Sun</h5>
+                    <hr class="divider">
+                    <p class="description">Hello everyone, I am Jingyang Sun! In my free time, I enjoy playing
+                      badminton, hiking, climbing mountains, photography, and watching movies. </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-container">
+              <div class="card">
+                <!-- 正面 -->
+                <div class="card-face card-front">
+                  <div class="member-img-container">
+                    <img src="https://static.igem.wiki/teams/5809/members/adviser/li-lin.webp" alt="Member">
+                  </div>
+                </div>
+                <!-- 背面 -->
+                <div class="card-face card-back">
+                  <div class="card-back-content">
+                    <div class="avatar-wrapper">
+                      <img class="avatar" src="https://static.igem.wiki/teams/5809/members/adviser/li-lin.webp"
+                        alt="Avatar">
+                    </div>
+                    <h5 class="name">Li Lin</h5>
+                    <hr class="divider">
+                    <p class="description">Hello everyone, I am Li Lin from the Bioengineering major, and this is my
+                      third time participating in the iGEM competition!</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block page_content_js %}
+<script src="{{ url_for('static', filename = 'js/members.js') }}"></script>
+{% endblock %}

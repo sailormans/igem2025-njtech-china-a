@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block title %}Attributions |{% endblock %}
+{% block page_content %}
+<div class="attribution container">
+    <!--
+        ==================== VERY IMPORTANT======================
+        LEAVE THE IFRAME CODE BELOW AS IT IS, THE ATTRIBUTION FORM OF YOUR TEAM
+        WILL BE DISPLAYED ON THIS PAGE. DO NOT REMOVE IT, OTHERWISE YOU RISK OF
+        NOT MEETING BRONZE MEDAL CRITERION #2
+    -->
+    <div class="row mt-4">
+        <script type="text/javascript">
+            // Listen to size change and update form height
+            window.addEventListener("message", function (e) {
+                if (e.origin === "https://teams.igem.org") {
+                    const { type, data } = JSON.parse(e.data);
+                    if (type === "igem-attribution-form") {
+                        const element = document.getElementById("igem-attribution-form");
+                        element.style.height = `${data + 100}px`;
+                    }
+                }
+            });
+        </script>
+        <iframe  id="igem-attribution-form" src="https://teams.igem.org/wiki/5809/attributions">
+            >
+        </iframe>
+    </div>
+    <!-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ -->
+     
+</div>
+{% endblock %}

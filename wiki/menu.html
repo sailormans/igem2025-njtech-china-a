@@ -1,0 +1,65 @@
+<nav class="navbar p-0">
+  <div class="p-2" style="display: flex; align-items: center">
+    <!-- TEAM NAME -->
+    <a class="" href="./"><img src="https://static.igem.wiki/teams/5809/footer/igem-logo.svg" alt="logo"
+        style="height: 65px; width: auto;"></a>
+  </div>
+
+  <div class="menu">
+    <!-- 小屏幕菜单按钮 -->
+    <button class="btn btn-primary d-lg-none mb-2" type="button" data-bs-toggle="collapse"
+      data-bs-target="#menuCollapse" aria-expanded="false" aria-controls="menuCollapse">
+      ☰ Menu
+    </button>
+
+    <ul id="menuCollapse" class="collapse d-lg-flex flex-column flex-lg-row">
+      <a href="./">Home</a>
+      </li>
+
+      <li class="dropdown">
+        <a href="#option1" class="dropbtn">Project <span class="arrow-down"></span></a>
+        <div class="dropdown-content">
+          <a href="{{ url_for('pages',page='description') }}">Description</a>
+
+          <a href="{{ url_for('pages',page='contribution') }}">Contribution</a>
+        </div>
+      </li>
+
+      <li class="dropdown">
+        <a href="#option2" class="dropbtn">Wet Lab</a>
+        <div class="dropdown-content">
+          <a href="{{ url_for('pages',page='engineering') }}">Engineering</a>
+          <a href="{{ url_for('pages',page='part') }}">Parts</a>
+          <a href="{{ url_for('pages',page='experiments') }}">Experiments</a>
+          <a href="{{ url_for('pages',page='results') }}">Results</a>
+          <a href="{{ url_for('pages',page='safety') }}">Safety</a>
+          <a href="{{ url_for('pages',page='protocol') }}">Protocol</a>
+          <a href="{{ url_for('pages',page='noteebook') }}">Notebook</a>
+        </div>
+      </li>
+
+      <li class="dropdown">
+        <a href="{{ url_for('pages',page='model') }}" class="dropbtn">Model</a>
+      </li>
+
+      <li class="dropdown">
+        <a href="#option4" class="dropbtn">Engagement</a>
+        <div class="dropdown-content">
+          <a href="{{ url_for('pages',page='human-practices') }}">Human Practices</a>
+          <a href="{{ url_for('pages',page='education') }}">Education</a>
+          <a href="{{ url_for('pages',page='communication_collaboration') }}">Communication&Collaboration</a>
+        </div>
+      </li>
+
+
+      <li class="dropdown">
+        <a href="#option3" class="dropbtn">Team</a>
+        <div class="dropdown-content">
+          <a href="{{ url_for('pages',page='members') }}">Members</a>
+          <a href="{{ url_for('pages',page='attributions') }}">Attribution</a>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+</nav>

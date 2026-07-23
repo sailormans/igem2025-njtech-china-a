@@ -1,0 +1,143 @@
+// Timeline Component SCSS
+$svg-color: #9CA3AF;
+$anim-color: #FCD34D;
+$separation: 450px;
+$stroke-width: 2px;
+$left-branch-x: 13px;
+$curve-length: 150px;
+$dot-size: 26px;
+
+.timeline-section {
+  color: #000;
+  user-select: none;
+}
+
+.section-header {
+  margin-bottom: 3rem;
+}
+
+.section-title-sm {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #6B7280;
+  letter-spacing: 0.1em;
+}
+
+.section-heading {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0.5rem;
+  background: linear-gradient(90deg, #6dd5ed 0%, #2193b0 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.timeline-svg-container {
+  position: relative;
+  width: 100%;
+  min-height: 800px;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.timeline-slides-container {
+  height: 384px;
+  background-color: #1F2937;
+
+  img {
+    display: block;
+  }
+}
+
+// SVG Styles
+.str,
+.dot {
+  stroke-width: $stroke-width;
+}
+
+.anim-branch {
+  stroke-dasharray: 186;
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .section-heading {
+    font-size: 2rem;
+  }
+
+  .timeline-svg-container {
+    min-height: 600px;
+  }
+}
+
+// Animation Classes
+.line-anim {
+  transform-origin: top;
+}
+
+.branch-anim {
+  stroke-dashoffset: 186;
+}
+
+.slide-anim {
+  opacity: 0;
+}
+
+// Timeline Content Styles
+.timeline-content {
+  p {
+    margin: 0;
+    padding: 0;
+  }
+
+  .title-large {
+    font-size: 3.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .title-small {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    color: #000;
+    font-weight: 500;
+    margin-top: 0.5rem;
+    line-height: 1.4;
+  }
+
+  img {
+    height: 2rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+// Dot Styles
+timeline-dot {
+  rect {
+    fill: #111827;
+  }
+
+  circle {
+    stroke: $svg-color;
+  }
+}
+
+// Foreign Object Content
+foreignObject {
+  .timeline-content {
+    padding: 1rem;
+
+    p {
+      color: #203891;
+    }
+  }
+}

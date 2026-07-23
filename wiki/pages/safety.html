@@ -1,0 +1,147 @@
+{% extends "layout.html" %}
+{% block title %}Safety |{% endblock %}
+{% block page_content_css %}
+<link href="{{ url_for('static', filename = 'css/template.css') }}" rel="stylesheet">
+<style>
+  .img-honor {
+    width: 50%;
+    overflow: hidden;
+  }
+  .img-fluid-honor{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
+{% endblock %}
+{% block page_content %}
+<div class="part-main row p-3">
+  <!-- 左侧导航 -->
+  <div class="col-md-3 sidebar">
+    <h2>Safety</h2>
+    <ul class="sidebar-list">
+      <li><a href="#overview" class="circle-link">Overview</a>
+        <div class="progress-bar"></div>
+      </li>
+      <li><a href="#assessment" class="circle-link">Laboratory safety assessment</a></li>
+      <li><a href="#waste" class="circle-link">Laboratory waste classification</a></li>
+      <li><a href="#training" class="circle-link">Laboratory safety training</a></li>
+    </ul>
+  </div>
+
+  <!-- 右侧内容 -->
+  <div class="col-md-8 content bodyText">
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="section-content">
+        <p>During our project, we strictly abide by laboratory safety regulations, strictly implement iGEM safety forms, do not use any risky organisms, and all experiments are limited to the laboratory. At the same time, we also conduct laboratory safety training and laboratory safety assessments.</p>
+      </div>
+    </section>
+
+    <section id="assessment">
+      <h2>Laboratory safety assessment</h2>
+      <div class="section-content">
+        <p>Students in the experimental group can enter the laboratory only after participating in and passing the laboratory safety assessment.</p>
+        <div class="row mt-4">
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-1.webp" alt="Safety Assessment Certificate 1" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-2.webp" alt="Safety Assessment Certificate 2" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-3.webp" alt="Safety Assessment Certificate 3" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-4.webp" alt="Safety Assessment Certificate 4" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3" style="padding: 0 28px;">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-5.webp" alt="Safety Assessment Certificate 5" class="img-fluid-honor" style="height: 96%;">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-6.webp" alt="Safety Assessment Certificate 6" class="img-fluid-honor" style="scale: 1.03;">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-7.webp" alt="Safety Assessment Certificate 7" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-8.webp" alt="Safety Assessment Certificate 8" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3" style="padding: 10px 28px;">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-9.webp" alt="Safety Assessment Certificate 9" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-10.webp" alt="Safety Assessment Certificate 10" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-11.webp" alt="Safety Assessment Certificate 11" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-12.webp" alt="Safety Assessment Certificate 12" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3" style="padding: 10px 32px;">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-13.webp" alt="Safety Assessment Certificate 13" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-14.webp" alt="Safety Assessment Certificate 14" class="img-fluid-honor" style="scale: 1.06;">
+          </div>
+          <div class="img-honor mb-3" style="padding: 10px 28px;">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-15.webp" alt="Safety Assessment Certificate 15" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-16.webp" alt="Safety Assessment Certificate 16" class="img-fluid-honor" style="scale: 1.1;">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-17.webp" alt="Safety Assessment Certificate 17" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-18.webp" alt="Safety Assessment Certificate 18" class="img-fluid-honor" style="scale: 0.85;">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-19.webp" alt="Safety Assessment Certificate 19" class="img-fluid-honor">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="waste">
+      <h2>Laboratory waste classification</h2>
+      <div class="section-content">
+        <p>Laboratory waste is handled in strict compliance with laboratory safety regulations.</p>
+        <div class="row mt-4">
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-20.webp" alt="Laboratory facility" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-21.webp" alt="Laboratory facility 2" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-22.webp" alt="Clean bench" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-23.webp" alt="Waste classification" class="img-fluid-honor">
+          </div>
+          <div class="img-honor mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-24.webp" alt="Liquid waste classification" class="img-fluid-honor">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="training">
+      <h2>Laboratory safety training</h2>
+      <div class="section-content">
+        <p>Organize laboratory safety training regularly to enhance safety awareness.</p>
+        <div class="row mt-4">
+          <div class="col-12 mb-3">
+            <img src="https://static.igem.wiki/teams/5809/safety/safety-webp-25.webp" alt="Safety training session" class="img-fluid-honor">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block page_content_js %}
+<script src="{{ url_for('static', filename = 'js/template.js') }}"></script>
+{% endblock %}

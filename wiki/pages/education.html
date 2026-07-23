@@ -1,0 +1,441 @@
+{% extends "layout.html" %}
+{% block title %}Education |{% endblock %}
+{% block page_content_css %}
+<link href="{{ url_for('static', filename = 'css/template.css') }}" rel="stylesheet">
+{% endblock %}
+{% block page_content %}
+<div class="part-main row p-3">
+  <!-- 左侧导航 -->
+  <div class="col-md-3 sidebar">
+    <h2>Education</h2>
+    <ul class="sidebar-list">
+      <li class="has-submenu">
+        <a href="#overview" class="circle-link">
+          <span class="link-text">Overview</span>
+        </a>
+        <ul class="submenu">
+          <li><a href="#fostering" class="circle-link submenu-link">Fostering Mutual Learning & Dialogue</a></li>
+          <li><a href="#documentation" class="circle-link submenu-link">Documentation for Future Build-Up</a></li>
+          <li><a href="#implementation" class="circle-link submenu-link">Thoughtful Implementation & Context Explanation</a></li>
+          <li><a href="#empowering" class="circle-link submenu-link">Empowering More People in SB</a></li>
+        </ul>
+      </li>
+      
+      <li class="has-submenu">
+        <a href="#qingmiao-preschool" class="circle-link">
+          <span class="link-text">Qingmiao Preschool: "Save the Puppy" Game & Pet Care Lesson</span>
+        </a>
+        <ul class="submenu">
+          <li><a href="#qingmiao-purpose" class="circle-link submenu-link">Purpose</a></li>
+          <li><a href="#qingmiao-content" class="circle-link submenu-link">Content</a></li>
+          <li><a href="#qingmiao-reflection" class="circle-link submenu-link">Reflection</a></li>
+        </ul>
+      </li>
+      
+      <li class="has-submenu">
+        <a href="#primary-school" class="circle-link">
+          <span class="link-text">DNA Model - Making & Synthetic Biology Intro at Nanjing Tech University Experimental Primary School</span>
+        </a>
+        <ul class="submenu">
+          <li><a href="#primary-purpose" class="circle-link submenu-link">Purpose</a></li>
+          <li><a href="#primary-content" class="circle-link submenu-link">Content</a></li>
+          <li><a href="#primary-reflection" class="circle-link submenu-link">Reflection</a></li>
+        </ul>
+      </li>
+      
+      <li class="has-submenu">
+        <a href="#junior-high" class="circle-link">
+          <span class="link-text">Yuhuatai Junior High: Pet Stickers & Emoji Biology Game</span>
+        </a>
+        <ul class="submenu">
+          <li><a href="#junior-purpose" class="circle-link submenu-link">Purpose</a></li>
+          <li><a href="#junior-content" class="circle-link submenu-link">Content</a></li>
+          <li><a href="#junior-reflection" class="circle-link submenu-link">Reflection</a></li>
+        </ul>
+      </li>
+      
+      <li class="has-submenu">
+        <a href="#jiangpu-high" class="circle-link">
+          <span class="link-text">Gave Birth to a Creature" at Jiangpu High School</span>
+        </a>
+        <ul class="submenu">
+          <li><a href="#jiangpu-purpose" class="circle-link submenu-link">Purpose</a></li>
+          <li><a href="#jiangpu-content" class="circle-link submenu-link">Content</a></li>
+          <li><a href="#jiangpu-reflection" class="circle-link submenu-link">Reflection</a></li>
+        </ul>
+      </li>
+      
+      <li class="has-submenu">
+        <a href="#njtech-lecture" class="circle-link">
+          <span class="link-text">Nanjing Tech University: Synthetic Biology Lecture</span>
+        </a>
+        <ul class="submenu">
+          <li><a href="#njtech-purpose" class="circle-link submenu-link">Purpose</a></li>
+          <li><a href="#njtech-content" class="circle-link submenu-link">Content</a></li>
+          <li><a href="#njtech-reflection" class="circle-link submenu-link">Reflection</a></li>
+        </ul>
+      </li>
+      
+      <li class="has-submenu">
+        <a href="#lanhuatang" class="circle-link">
+          <span class="link-text">Lanhuatang Community: Animal Puzzle & Synthetic Biology Talk</span>
+        </a>
+        <ul class="submenu">
+          <li><a href="#lanhuatang-purpose" class="circle-link submenu-link">Purpose</a></li>
+          <li><a href="#lanhuatang-content" class="circle-link submenu-link">Content</a></li>
+          <li><a href="#lanhuatang-reflection" class="circle-link submenu-link">Reflection</a></li>
+        </ul>
+      </li>
+      
+      <li class="has-submenu">
+        <a href="#survey" class="circle-link">
+          <span class="link-text">Survey</span>
+        </a>
+        <ul class="submenu">
+          <li><a href="#survey1" class="circle-link submenu-link">Survey1</a></li>
+          <li><a href="#conclusion1" class="circle-link submenu-link">Conclusion1</a></li>
+          <li><a href="#survey2" class="circle-link submenu-link">Survey2</a></li>
+          <li><a href="#conclusion2" class="circle-link submenu-link">Conclusion2</a></li>
+        </ul>
+      </li>
+      
+      <li>
+        <a href="#picture-book" class="circle-link">
+          <span class="link-text">Picture Book of Antimicrobial Peptides</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="#summary" class="circle-link">
+          <span class="link-text">Summary</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 右侧内容 -->
+  <div class="col-md-8 content bodyText">
+      <div class="text-callout mb-4">
+      <p class="text-content-p">"Education is the most powerful weapon which you can use to change the world."</p>
+      <p class="text-content-p text-end">— Nelson Mandela, Former President of South Africa</p>
+    </div>
+    <!-- Overview Section -->
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="section-content">
+        <p>Guided by the idea that "education is the most powerful weapon to change the world", we developed innovative educational tools and outreach activities to foster two-way dialogue about synthetic biology (SB) and public values, engaging diverse communities in shaping SB.</p>
+        
+        <h3 id="fostering">Fostering Mutual Learning & Dialogue</h3>
+        <p>We tailored initiatives for distinct groups:</p>
+        <ul>
+          <li><strong>Preschoolers (Qingmiao Preschool):</strong> The "Save the Puppy" game used interactive props to teach pet wound care and hygiene, sparking kids' curiosity about animal health. Children actively shared thoughts, and we adjusted explanations based on their questions, creating a fun learning loop.</li>
+          <li><strong>Primary students (Nanjing Tech University Experimental Primary School):</strong> Combining animation and DNA model-making, we explained DNA structure and gene tech. Students' hands-on participation and Q&A sessions promoted mutual learning between us and them.</li>
+          <li><strong>Junior high students (Yuhuatai):</strong> Pet sticker dressing and an emoji biology game made SB and pet protection relatable. Students guessed terms, discussed ideas, and we clarified concepts in real-time, fostering dialogue.</li>
+          <li><strong>Community children (Lanhuatang):</strong> Animal puzzles and simple SB talks connected pet love to scientific principles. Kids' enthusiasm and feedback drove us to simplify explanations further.</li>
+          <li><strong>Pet doctors & owners:</strong> Surveys and discussions gathered their views on antimicrobial peptides and pet care, with us learning clinical insights and them gaining SB knowledge — a two-way exchange.</li>
+        </ul>
+        
+        <h3 id="documentation">Documentation for Future Build-Up</h3>
+        <p>All activities were documented in detail: lesson plans, prop designs, survey reports, and feedback summaries. For example, the "Save the Puppy" game guide includes target age, props list, and adapted explanations. The DNA model-making protocol details materials and step-by-step instructions. This documentation enables others to replicate or adapt our initiatives.</p>
+        
+        <h3 id="implementation">Thoughtful Implementation & Context Explanation</h3>
+        <p>Each activity was carefully planned:</p>
+        <ul>
+          <li><strong>Context & Rationale:</strong> We linked SB to real-life (pet health, environmental care) to show its relevance. For instance, in the emoji game, emojis like "🦠➕🛡️" connected to antimicrobial peptides' role in pet wound care.</li>
+          <li><strong>Prior Work Integration:</strong> We built on iGEM's focus on SB education, using engaging methods (games, puzzles, models) proven effective in science outreach, while adding pet-related themes to align with our project.</li>
+        </ul>
+        
+        <h3 id="empowering">Empowering More People in SB</h3>
+        <p>Our activities showed that simplified, interactive education can engage people of all ages. Preschoolers' excitement, students' active participation, and community members' interest proved our approach helps more people shape, contribute to, and participate in SB — not just as learners, but as part of the conversation.</p>
+      </div>
+    </section>
+
+    <section id="qingmiao-preschool">
+      <h2>Qingmiao Preschool: "Save the Puppy" Game & Pet Care Lesson</h2>
+      <div class="section-content">
+        <h3 id="qingmiao-purpose">Purpose</h3>
+        <p>To convey the core goal of our pet antibacterial dressing project (treating pets' wounds) to preschoolers in a child-friendly way, cultivate their awareness of protecting small animals, and impart basic hygiene knowledge (washing hands after playing with pets), laying a foundation for their early care for animals and health habits.</p>
+        
+        <h3 id="qingmiao-content">Content</h3>
+        <p>We visited Qingmiao Preschool Education Class. First, we used simple language to tell the kids that our project is to help treat wounds of sick pets. Then, we taught them to protect small animals and emphasized the importance of washing hands to keep clean after playing with pets. Later, we launched the "Save the Puppy" game: we prepared props like simulated pet wound dressings and toys, and the kids needed to find the correct items (matching our project's antibacterial dressing function) from the props to "heal" the puppy. All the children participated actively and successfully passed the game.</p>
+        
+        <figure>
+          <img src="https://static.igem.wiki/teams/5809/education/1-new.avif" alt="Preschool Lecture Site" style="width:100%">
+          <figcaption class="textCenter pt-3"><strong>Figure 1 Preschool Lecture Site</strong></figcaption>
+        </figure>
+        
+        <figure>
+          <img src="https://static.igem.wiki/teams/5809/education/2-bew.avif" alt="Scene of the 'Save the Dog' game" style="width:100%">
+          <figcaption class="textCenter pt-3"><strong>Figure 2 Scene of the "Save the Dog" game</strong></figcaption>
+        </figure>
+        
+        <h3 id="qingmiao-reflection">Reflection</h3>
+        <p>The "Save the Puppy" game perfectly fits preschoolers' cognitive level and interests, making it easy for them to understand the project's purpose and absorb pet care & hygiene knowledge. However, some props were too small and might have safety risks. In future preschool activities, we will choose larger, non-toxic, and more durable props, and add one-on-one guidance to ensure every child can participate safely and gain.</p>
+      </div>
+    </section>
+
+    <section id="primary-school">
+      <h2>DNA Model-Making & Synthetic Biology Intro at Nanjing Tech University Experimental Primary School</h2>
+      <div class="section-content">
+        <h3 id="primary-purpose">Purpose</h3>
+        <p>To introduce primary school students to basic synthetic biology concepts, specifically DNA structure and gene-related technologies (like gene modification and polypeptide technology), and spark their early interest in the field through hands-on and visual-aided learning.</p>
+        
+        <h3 id="primary-content">Content</h3>
+        <p>We went to Nanjing Tech University Experimental Primary School. First, we used a fun animation video to introduce the double-helix structure of DNA. Then, we guided students to recognize the components of DNA while explaining gene modification and polypeptide technology related to our pet antibacterial dressing project. During the session, students listened and learned to calculate the number of hydrogen bonds in DNA, getting hands-on experience in making DNA models.</p>
+        
+        <figure>
+          <img src="https://static.igem.wiki/teams/5809/education/3-new.avif" alt="Interactive Scene of Primary School" style="width:100%">
+          <figcaption class="textCenter pt-3"><strong>Figure 3 Interactive Scene of Primary School</strong></figcaption>
+        </figure>
+        
+        <figure>
+          <img src="https://static.igem.wiki/teams/5809/education/4-new.avif" alt="Group photo with elementary school students" style="width:100%">
+          <figcaption class="textCenter pt-3"><strong>Figure 4 Group photo with elementary school students</strong></figcaption>
+        </figure>
+        
+        <h3 id="primary-reflection">Reflection</h3>
+        <p>The animation video and hands-on DNA model-making worked well to engage the primary school students. Calculating hydrogen bonds combined learning with a simple task, which they enjoyed. However, some students found the hydrogen bond calculation a bit challenging. In future activities for this age group, we'll simplify complex concepts more and use more visual aids to help them understand better.</p>
+      </div>
+    </section>
+
+    <section id="junior-high">
+      <h2>Yuhuatai Junior High: Pet Stickers & Emoji Biology Game</h2>
+      <div class="section-content">
+        <h3 id="junior-purpose">Purpose</h3>
+        <p>To introduce synthetic biology and the pet protection concept of our antibacterial dressing project to junior high school students in an interactive way. Through interesting games, we aim to deepen their understanding of pet care and basic biological knowledge, and stimulate their continuous interest in synthetic biology and animal protection.</p>
+        
+        <h3 id="junior-content">Content</h3>
+        <p>We visited the junior high school students' interest class. First, we gave a concise explanation of synthetic biology and how our pet antibacterial dressing project contributes to pet protection (e.g., treating pets' infected wounds to reduce their suffering). Then, we organized two interactive activities:</p>
+        <ol>
+          <li><strong>Pet Sticker Dressing:</strong> We provided stickers of pet accessories (collars, bandages, etc.), and students decorated pet images while we emphasized the importance of caring for pets' health.</li>
+          <li><strong>Emoji Guessing Biology Game:</strong> We presented combinations of emojis (e.g., "🦠➕🛡️" for "antibacterial peptide") and asked students to guess corresponding biological terms related to the project, testing their grasp of key knowledge.</li>
+        </ol>
+        
+        <figure>
+          <img src="https://static.igem.wiki/teams/5809/education/5.webp" alt="Middle School Lecture Site" style="width:100%">
+          <figcaption class="textCenter pt-3"><strong>Figure 5 Middle School Lecture Site</strong></figcaption>
+        </figure>
+        
+        <h3 id="junior-reflection">Reflection</h3>
+        <p>The two games were well-received by junior high students: the pet sticker activity intuitively conveyed the pet protection concept, and the emoji guessing game made abstract biological terms more vivid. However, some emojis were too vague, leading to confusion for a few students. In future, we will optimize emoji combinations to be more closely linked to biological terms, and add brief knowledge supplements during the guessing process to further consolidate students' learning.</p>
+      </div>
+    </section>
+
+    <section id="jiangpu-high">
+      <h2>"Gave Birth to a Creature" at Jiangpu High School</h2>
+      <div class="section-content">
+        <h3 id="jiangpu-purpose">Purpose</h3>
+        <p>The purpose of this activity is to popularize synthetic biology knowledge and the scientific principles behind our pet antibacterial dressing project among high school students. By combining teaching with an engaging game, we aim to spark their interest in synthetic biology, help them grasp relevant biological concepts, and inspire more young people to participate in and contribute to the field of synthetic biology.</p>
+        
+        <h3 id="jiangpu-content">Content</h3>
+        <p>We went to Jiangpu Senior High School in Jiangsu Province and conducted an interactive session themed "Gave Birth to a Creature". First, we taught the students knowledge about synthetic biology and the biological principles involved in our pet antibacterial dressing project, such as how antimicrobial peptides work to inhibit bacterial growth. Then, we used the self-developed game "Gave Birth to a Creature" to test their learning outcomes. In the game, students answered questions related to the taught knowledge, and we leveraged their competitive spirit by explaining the incorrect questions after the game, encouraging them to actively engage in solving problems.</p>
+        
+        <figure>
+          <img src="https://static.igem.wiki/teams/5809/education/6.webp" alt="High School Lecture Site" style="width:100%">
+          <figcaption class="textCenter pt-3"><strong>Figure 6 High School Lecture Site</strong></figcaption>
+        </figure>
+        
+        <figure>
+          <img src="https://static.igem.wiki/teams/5809/education/7.webp" alt="Something has arisen" style="width:100%">
+          <figcaption class="textCenter pt-3"><strong>Figure 7 "Something has arisen"</strong></figcaption>
+        </figure>
+        
+        <h3 id="jiangpu-reflection">Reflection</h3>
+        <p>This activity achieved a good interaction effect. The "Gave Birth to a Creature" game effectively aroused the students' enthusiasm and competitive awareness, making the learning of synthetic biology knowledge more lively and interesting. Through explaining the wrong questions, we could further consolidate the students' understanding of the knowledge. However, in the process, we found that the difficulty of some questions needed to be adjusted to better match the students' knowledge level, ensuring that more students could participate and gain from the activity. In future similar activities, we will pay more attention to the adaptation of the teaching content and game difficulty to different audiences.</p>
+      </div>
+    </section>
+
+    <section id="njtech-lecture">
+      <h2>Nanjing Tech University: Synthetic Biology Lecture</h2>
+      <div class="section-content">
+        <h3 id="njtech-purpose">Purpose</h3>
+        <p>This lecture targeted biology, biotechnology, and biomedical engineering majors at Nanjing Tech University, aiming to help students deepen their understanding of core synthetic biology technologies (e.g., gene optimization, engineered strain construction) and connect theoretical knowledge to practical applications via our pet antibacterial dressing project. It also sought to inspire innovative thinking about solving real-life problems with synthetic biology and attract potential iGEM collaborators through academic exchanges.</p>
+        
+        <h3 id="njtech-content">Content</h3>
+        <p>The 3-hour offline lecture included three parts: a 60-minute keynote by Prof. Li (covering BioBricks and CRISPR-Cas9 applications) plus our team's project case sharing (detailing antimicrobial peptide gene optimization and engineered bacteria construction); a 40-minute interactive session with Q&A (addressing safety and antibiotic comparison questions) and group discussions (designing water retention improvement routes for dressings); and a 20-minute on-site demo of engineered bacteria inducing antimicrobial peptide expression.</p>
+        
+        <figure>
+          <img src="https://static.igem.wiki/teams/5809/education/figure12.webp" alt="Synthetic Biology Lecture at Nanjing Tech University" style="width:100%">
+          <figcaption class="textCenter pt-3"><strong>Figure 8 Synthetic Biology Lecture</strong></figcaption>
+        </figure>
+        
+        <h3 id="njtech-reflection">Reflection</h3>
+        <p>The lecture was well-received—95% of students gained deeper insight into synthetic biology's value, and 28% showed interest in collaboration. However, shortcomings emerged: the short experimental demo lacked hands-on participation, and non-biology majors struggled with discussions due to limited background. Future plans include arranging lab venues for hands-on operations and preparing pre-distributed knowledge handbooks for diverse majors.</p>
+      </div>
+    </section>
+
+    <section id="lanhuatang">
+      <h2>Lanhuatang Community: Animal Puzzle & Synthetic Biology Talk</h2>
+      <div class="section-content">
+        <h3 id="lanhuatang-purpose">Purpose</h3>
+        <p>To popularize synthetic biology knowledge in the community and connect it with our pet antibacterial dressing project. Through hands-on animal puzzle activities, we aim to arouse children's interest in animals, then naturally introduce the project's goal of protecting pets via treating their wounds, and plant the seeds of interest in synthetic biology among community children.</p>
+        
+        <h3 id="lanhuatang-content">Content</h3>
+        <p>We carried out activities in Lanhuatang Community. First, we distributed animal puzzle kits (with images of common pets like dogs and cats) to the children and guided them to assemble the puzzles. During the puzzle-making process, we used simple language to explain basic synthetic biology concepts and how our project applies such knowledge to develop antibacterial dressings for pets' infected wounds. After the puzzles were completed, we encouraged the children to share their favorite pets, further strengthening the link between the activity and pet protection.</p>
+        
+        <figure>
+          <img src="https://static.igem.wiki/teams/5809/education/8.webp" alt="Community Activities" style="width:100%">
+          <figcaption class="textCenter pt-3"><strong>Figure 9 Community Activities</strong></figcaption>
+        </figure>
+        
+        <h3 id="lanhuatang-reflection">Reflection</h3>
+        <p>The animal puzzle activity was highly attractive to community children, making the abstract synthetic biology knowledge more accessible. However, the time spent on puzzle-making was slightly longer, leaving less time for knowledge explanation. In future community activities, we will better balance the duration of hands-on activities and knowledge popularization, and prepare small knowledge cards to help children review key points after the activity.</p>
+      </div>
+    </section>
+
+
+    <section id="survey">
+      <h2>Survey</h2>
+      <div class="section-content">
+        <p>We conducted two surveys to better understand the needs and opinions of pet doctors and pet owners regarding antimicrobial peptides and pet antibacterial products.</p>
+        
+          <h3 id="survey1">Survey 1</h3>
+          <div class="section-content">
+            <p>We conducted a survey among 20 pet doctors from 13 pet hospitals in Nanjing to explore their views on antimicrobial peptides and pet antibacterial products. The results showed that only 30% of pet doctors were familiar with the mechanism of action and advantages of antimicrobial peptides, more than half had only heard of them but did not know the details, and 15% of doctors had never heard of antimicrobial peptides. This indicates that as an emerging pet antibacterial method, antimicrobial peptides still have much room for improvement in terms of cognitive popularity in the pet medical industry; the insufficient depth and breadth of understanding within the industry may affect the promotion and application of antimicrobial peptide products in clinical practice.</p>
+            
+            <p>Notably, when asked about the preferred form of antibacterial products, 30% of doctors recommended wound dressings, a proportion second only to external sprays (35%). Some doctors explicitly pointed out that "wound dressings can adhere closely to pet wound surfaces, maintain a moist healing environment, and allow antimicrobial components to act continuously, which is more effective for local infection control compared to other forms". In terms of willingness to recommend antimicrobial peptide products, 50% of doctors were willing to recommend them, 40% said they would do so after further verifying the effects, and only 10% preferred traditional antibiotics—reflecting most doctors' open yet cautious attitude toward antimicrobial peptide products, as they recognized the potential value of such products but needed more evidence to support recommendations.</p>
+            
+            <figure>
+              <img src="https://static.igem.wiki/teams/5809/education/9-english.avif" alt="Survey on the opinions of pet doctors on antimicrobial peptides" style="width:100%">
+              <figcaption class="textCenter pt-3"><strong>Figure 10 Survey on the opinions of pet doctors on antimicrobial peptides</strong></figcaption>
+            </figure>
+          </div>
+
+          <h3 id="conclusion1">Conclusion 1</h3>
+          <div class="section-content">
+            <p>It was precisely based on the survey results—especially the doctors' positive feedback on the efficacy of wound dressings—that our team later conducted in-depth literature research and group discussions. We confirmed through literature that antibacterial dressings have advantages such as long-acting antimicrobial effects and promotion of wound healing, and reached a consensus in group discussions that "wound dressings are more in line with the actual needs of pet wound infection treatment". Therefore, we finally decided to adjust our product form to antibacterial dressings, which not only responds to the professional suggestions of pet doctors but also ensures the practical applicability of the product in clinical scenarios.</p>
+          </div>
+        
+          <h3 id="survey2">Survey 2</h3>
+          <div class="section-content">
+            <p>Awareness and Response to Pet Injuries and Bacterial Infections:A survey of 100 pet owners in Jiangsu, Zhejiang, Shanghai, Hunan and Jiangxi showed that in the past year, 50% of pet owners had pets that suffered injuries such as scratches and bites, while the other 50% of pets had no such injuries. Faced with the risk of bacterial infection after pet injuries, 40% of owners took immediate measures due to "great concern", 47% were only "moderately concerned" and only disinfected the wounds simply, and 13% were not worried at all and did not take any special protection. In terms of awareness of standardized wound treatment, only 27% of owners knew the complete process of "flushing - disinfection - observation", 60% knew disinfection was needed but not the specific steps, and 13% had no understanding of standardized treatment methods. This situation of "having concerns but lacking methods" highlights the adaptability of the antibacterial dressing we developed - it is easy to operate and does not require professional knowledge, helping owners quickly provide antibacterial protection for pets in home scenarios and filling the gap in standardized treatment capabilities.</p>
+
+            <p>Pain Points in Pet Medical Consumption and Demand for Antibacterial Products:The survey found that pet owners have obvious pain points in pet medical consumption. Among them, "non-transparent prices and hidden charges" accounted for 35%, which was the most important problem; followed by "doctors over-recommending health products/drugs" (27%), "worry about misdiagnosis due to questionable qualifications of medical institutions" (18%) and "poor medical service experience" (10%). In terms of demand for pet antibacterial products, 44% of owners preferred natural ingredient products such as antimicrobial peptides, 27% preferred traditional antibiotics with fast effects, and 39% had no clear preference and fully followed doctors' recommendations. This demand characteristic is highly consistent with our antibacterial dressing. The product uses antimicrobial peptides as the core ingredient, which can meet the preference of nearly half of the owners for "natural ingredients" and provide a direction for subsequent promotion combined with doctors' recommendations.</p>
+            <figure>
+              <img src="https://static.igem.wiki/teams/5809/education/figure11-english.avif" alt="Survey2" style="width:100%">
+              <figcaption class="textCenter pt-3"><strong>Figure 11  Survey on Pet Injuries and Wound Management by Owners</strong></figcaption>
+            </figure>
+          </div>
+
+          <h3 id="conclusion2">Conclusion 2</h3>
+          <div class="section-content">
+            <p>The contrast between pet owners' concern about pet traumatic infection and their insufficient handling ability, their preference for natural ingredient antibacterial products, and their concerns about non-transparent medical consumption in Jiangsu, Zhejiang, Shanghai, Hunan and Jiangxi jointly provide a basis for the R&D and promotion of our antibacterial dressing product. The product can not only meet the needs of owners in handling pet injuries at home with its convenience and natural antibacterial advantages, but also alleviate owners' consumption concerns by clarifying pricing and strengthening cooperation with compliant institutions. At the same time, it conforms to the market demand for natural antibacterial products, helping the product better match the actual needs of pet owners.</p>
+          </div>
+
+      </div>
+    </section>
+
+      <h2 id="picture-book">Picture Book of Antimicrobial Peptides</h2>
+      <div class="section-content">
+        <p>The picture book we created in collaboration with Xjtlu-Software takes "Body Town" as an anthropomorphic scene and vividly tells the story of antimicrobial peptides fighting against bad bacteria: from bad bacteria invading and disrupting the peace of the town, to white blood cells seeking help and highlighting the limitations of antibiotics, and then to antimicrobial peptides successfully repelling bad bacteria with advantages such as precise attack, bacteria's inability to adapt, and rapid elimination. It also shows the additional abilities of antimicrobial peptides to repair injured cells and block viruses. The purpose of creating this picture book is to popularize knowledge of antimicrobial peptides to the public in a childlike way, thereby promoting two-way dialogue between the public and the science related to synthetic biology.</p>
+        <p>By virtue of a story-based and visualized presentation form, this picture book gets rid of the simple preaching-style popular science mode. It enables the public to easily understand the scientific principles of antimicrobial peptides, effectively stimulates the public's interest in synthetic biology, and strongly promotes scientific learning and communication. Moreover, its recording form is clear and easy for other teams to learn from, which helps attract more people to participate in the shaping of synthetic biology, meeting the requirements of iGEM educational activities to promote scientific learning and encourage public participation.</p>
+
+        <div class="p-5 bg-light rounded-lg shadow-lg mb-6 overflow-auto" style="max-height: 700px; scrollbar-width: thin; scrollbar-color: #ddd #f8f9fa;">
+
+          <div class="text-center mb-6">
+            <h3 class="text-primary mb-3">Antimicrobial Peptides Picture Book</h3>
+            <p class="lead text-muted">
+              Xi'an Jiaotong-Liverpool University and Nanjing Tech University have joined forces to create the "Antimicrobial Peptides Picture Book," embodying the iGEM (International Genetically Engineered Machine Competition) spirit of "Exploration, Innovation, and Science Outreach"! This project transforms cutting-edge antimicrobial peptide research from the laboratory into engaging, child-friendly visuals and stories. Through this picture book, children can learn about these "microscopic health guardians," gaining insights into specialized biological knowledge while nurturing a seed of scientific curiosity. It makes biosecurity education both fun and meaningful, inspiring the next generation of explorers!
+            </p>
+          </div>
+          
+          <div class="picture-book-container">
+            <div class="row g-4 mb-5">
+              <div class="col-md-6">
+                <figure class="picture-book-figure">
+                  <img src="https://static.igem.wiki/teams/5809/education/pic/1.webp" alt="Picture Book Image 1" class="img-fluid">
+                  <figcaption class="picture-book-figcaption textCenter"><strong>Page 1</strong></figcaption>
+                </figure>
+              </div>
+              <div class="col-md-6">
+                <figure class="picture-book-figure">
+                  <img src="https://static.igem.wiki/teams/5809/education/pic/2.webp" alt="Picture Book Image 2" class="img-fluid">
+                  <figcaption class="picture-book-figcaption textCenter"><strong>Page 2</strong></figcaption>
+                </figure>
+              </div>
+            </div>
+            
+            <div class="row g-4 mb-5">
+              <div class="col-md-6">
+                <figure class="picture-book-figure">
+                  <img src="https://static.igem.wiki/teams/5809/education/pic/3.webp" alt="Picture Book Image 3" class="img-fluid">
+                  <figcaption class="picture-book-figcaption textCenter"><strong>Page 3</strong></figcaption>
+                </figure>
+              </div>
+              <div class="col-md-6">
+                <figure class="picture-book-figure">
+                  <img src="https://static.igem.wiki/teams/5809/education/pic/4.webp" alt="Picture Book Image 4" class="img-fluid">
+                  <figcaption class="picture-book-figcaption textCenter"><strong>Page 4</strong></figcaption>
+                </figure>
+              </div>
+            </div>
+            
+            <div class="row g-4 mb-5">
+              <div class="col-md-6">
+                <figure class="picture-book-figure">
+                  <img src="https://static.igem.wiki/teams/5809/education/pic/5.webp" alt="Picture Book Image 5" class="img-fluid">
+                  <figcaption class="picture-book-figcaption textCenter"><strong>Page 5</strong></figcaption>
+                </figure>
+              </div>
+              <div class="col-md-6">
+                <figure class="picture-book-figure">
+                  <img src="https://static.igem.wiki/teams/5809/education/pic/6.webp" alt="Picture Book Image 6" class="img-fluid">
+                  <figcaption class="picture-book-figcaption textCenter"><strong>Page 6</strong></figcaption>
+                </figure>
+              </div>
+            </div>
+            
+            <div class="row g-4 mb-6">
+              <div class="col-md-6">
+                <figure class="picture-book-figure">
+                  <img src="https://static.igem.wiki/teams/5809/education/pic/7.webp" alt="Picture Book Image 7" class="img-fluid">
+                  <figcaption class="picture-book-figcaption textCenter"><strong>Page 7</strong></figcaption>
+                </figure>
+              </div>
+              <div class="col-md-6">
+                <figure class="picture-book-figure">
+                  <img src="https://static.igem.wiki/teams/5809/education/pic/8.webp" alt="Picture Book Image 8" class="img-fluid">
+                  <figcaption class="picture-book-figcaption textCenter"><strong>Page 8</strong></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white p-4 rounded-lg shadow-sm">
+            <p class="mb-4">
+              Currently, the children's science picture book on antimicrobial peptides, jointly created by Xi'an Jiaotong-Liverpool University and Nanjing Tech University, has successfully completed its Chinese and English bilingual editions. From visual design to content organization, we have consistently adhered to the core principle of "balancing scientific accuracy with engaging storytelling while catering to readers from different linguistic backgrounds."
+            </p>
+            <p>
+              We fully recognize antimicrobial peptides as crucial biological resources in addressing antibiotic resistance, and the dissemination of related knowledge plays a significant role in enhancing public health awareness. Therefore, our team not only illustrates the "microscopic guardian process" of antimicrobial peptides through child-friendly visuals in the picture book but also skillfully integrates scientific content on the rational use of antibiotics, effectively breaking down barriers to specialized knowledge.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="summary">Summary</h2>
+      <div class="section-content">
+          <p>Our education work formed a holistic framework that extends outward—from kids to adults, from pet care scenarios to synthetic biology frontiers, from playful interaction to academic dialogue:</p>
+          
+          <ul>
+            <li><strong>Preschoolers:</strong> Igniting Love for Animals via Game-Based Learning</li>
+            <li><strong>Primary & Secondary Students:</strong> Linking DNA, Peptides and Pet Health with Hands-on Activities</li>
+            <li><strong>Community Members:</strong> Connecting Pet Affection to Synthetic Biology with Puzzles & Talks</li>
+            <li><strong>College Students:</strong> Deepening Synthetic Biology Understanding with Lectures & Experimental Demos</li>
+            <li><strong>Pet Doctors & Owners:</strong> Exchanging Insights on Antimicrobial Peptides and Pet Care via Surveys</li>
+          </ul>
+          
+          <p>By tailoring activities to different age groups, backgrounds, and interaction modes, we ensured each initiative was targeted and engaging, while together they wove a network of connection between synthetic biology and pet health in daily life.</p>
+          
+          <p>Through this series of initiatives, we invited people from preschoolers to pet professionals to engage with synthetic biology. Rather than one-way knowledge delivery, we encouraged two-way learning through experience and dialogue. Whether it was preschoolers "healing puppies" in games, students calculating DNA hydrogen bonds, or pet doctors discussing antimicrobial peptide applications, each interaction sowed a seed—an awareness of how synthetic biology can serve living beings and solve real-life problems.</p>
+          
+          <p>Our methods were never uniform. For preschoolers, we designed prop-based games to show "science can be fun and close to pets." For students, we connected synthetic biology concepts (like gene optimization) to our pet antibacterial dressing project, helping them see technology's role in animal care. For college students, we combined academic lectures with experimental demos, building a bridge between theory and practice. For pet doctors and owners, we integrated knowledge popularization into surveys, letting them gain while sharing insights.</p>
+          
+          <p>The value of these efforts lies in bringing synthetic biology from laboratories to pet-related daily scenarios. We hope synthetic biology won't be just experts' knowledge, but a topic where pet lovers, families, and professionals can discuss and explore together. In this way, science becomes more grounded and responsive to the needs of life. We believe that as more people join with their own experiences, the bond between synthetic biology and society will grow stronger—and synthetic biology will find new paths to serve life through such dialogue.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block page_content_js %}
+<script src="{{ url_for('static', filename = 'js/education.js') }}"></script>
+{% endblock %}

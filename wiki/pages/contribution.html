@@ -1,0 +1,149 @@
+{% extends "layout.html" %}
+{% block title %}Contribution |{% endblock %}
+{% block page_content_css %}
+<link href="{{ url_for('static', filename = 'css/template.css') }}" rel="stylesheet">
+{% endblock %}
+{% block page_content %}
+<div class="part-main row p-3">
+  <!-- 左侧导航 -->
+  <div class="col-md-3 sidebar">
+    <h2>Contribution</h2>
+    <ul class="sidebar-list">
+      <li><a href="#introduction" class="circle-link">Introduction</a>
+        <div class="progress-bar"></div>
+      </li>
+      <li><a href="#results" class="circle-link">Results</a></li>
+      <li><a href="#plasmid-construction" class="circle-link">Plasmid construction</a></li>
+      <li><a href="#fluorescence-intensity" class="circle-link">Fluorescence intensity</a></li>
+      <li><a href="#excitation-emission" class="circle-link">Excitation & emission peak</a></li>
+      <li><a href="#expression" class="circle-link">Expression in Anaerobic Bacteria</a></li>
+    </ul>
+  </div>
+
+  <!-- 右侧内容 -->
+  <div class="col-md-8 content bodyText">
+    <section id="introduction">
+      <h2>Introduction</h2>
+      <div class="section-content">
+        <p>Flavin mononucleotide (FMN)-dependent fluorescent protein Bs2</p>
+        <p>Bs2 is one of the fluorescent proteins based on flavin mononucleotide (FMN). To learn more about this flavin mononucleotide (FMN)-based fluorescent protein for more information, please view doi: 10.1016 / / j.j biotec. 2019.08.019</p>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <div class="section-content">
+        <p>In this project, the <span class="italic">bs2</span> gene is a fluorescent protein based on flavin mononucleotide (FMN).</p>
+        <p>We designed the pET29a-<span class="italic">bs2</span> plasmid (containing J23100 promoter) to enhance the expression of 
+          fluorescent protein Bs2 by replacing the T7 promoter with J23100 . 
+          By detecting the fluorescence expression intensity of fluorescent protein Bs2, 
+          we determined whether promoter J23100 could increase the Bs2 fluorescence .</p>
+      </div>
+    </section>
+
+    <section id="plasmid-construction">
+      <h2>(1)Plasmid Construction</h2>
+      <div class="section-content">
+        <p>The recombinant plasmid pET29a-<span class="italic">bs2</span> (including T7 promoter) 
+          was used as template, and primers j23100-For-20240719 and j23100-Rev-20240719 were 
+          used to linearize vector (5721bp) followed by one-step cloning,
+          Colony PCR (734bp) was performed on the transformed colonies 
+          using primers yanzheng23100-For and yanzheng23100-Rev. 
+          Positive colonies were cultured and plasmid was extracted. 
+          After sequencing verification, the recombinant plasmid pET29a-j23100-<span class="italic">bs2</span> (containing J23100 promoter) was obtained.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/contribution/fig-1.webp" alt="pET-29a-bs2(J23100) Plasmid Map" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig.1 pET-29a-<span class="italic">bs2</span>(J23100) Plasmid Map</p>
+        
+        <table class="table-style">
+          <caption>Table 1 Primer sequences</caption>
+          <thead>
+            <tr>
+              <th>Primers</th>
+              <th>Sequences</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>j23100-For-20240719</td>
+              <td>AGCTCAGTCCTAGGTAcagTGCTAGCGGAATTGTGAGCGGATAACAATTC</td>
+            </tr>
+            <tr>
+              <td>j23110-Rev-20240719</td>
+              <td>GCTAGCActgTACCTAGGACTGAGCTAGCcGTCAAATTTCGCGGGATCGAGATC</td>
+            </tr>
+            <tr>
+              <td>yanzheng23100-For</td>
+              <td>ATCTTCCCCATCGGTGATGT</td>
+            </tr>
+            <tr>
+              <td>yanzheng23100-Rev</td>
+              <td>CAGCCAACTCAGCTTCCTTT</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="fluorescence-intensity">
+      <h2>(2) Fluorescence intensity</h2>
+      <div class="section-content">
+        <p>The recombinant plasmid pET29a-j23100-<span class="italic">bs2</span> was transformed into <span class="italic">E.coli</span> BL21 (notated as J23100). The cells were cultured in LB medium till OD<sub>600</sub> reached 0.8,1.0 and 1.2, respectively, and the fluorescence intensity was detected. <span class="italic">E.coli</span> BL21 harboring the empty vector pET29a as a negative control .(notated as BL21)</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/contribution/fig-2.webp" alt="RFU of E. coli BL21" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig.2 RFU of <span class="italic">E.coli</span> BL21 transformed with recombinant plasmid pET29-<span class="italic">bs2</span> compared with <span class="italic">E.coli</span> BL21 carrying the empty vector pET29a (RFU: Relative fluorescence unit)</p>
+        
+        <p>These results showed that with the blank control (261.97,287.54,304.34),J23100 achieved efficient expression of protein Bs2 with high RFU of 332.53,596.60 and 669.68 under OD<sub>600</sub>=0.8 OD<sub>600</sub>=1 and OD<sub>600</sub>=1.2, respectively.</p>
+      </div>
+    </section>
+
+    <div class="section-title">Contribution of NJTech-China-A 2025 team</div>
+    <section id="excitation-emission">
+      <h2>(1) Excitation maximum and emission peak</h2>
+      <div class="section-content">
+        <p>Data on Bs2 in current part libraries are limited.. In order to apply this reporter to practical use, we made contributions to supplement its characteristics, including excitation and emission wavelengths, unit fluorescence intensity in facultative anaerobes.</p>
+        <p>In this study, we used the pET29a plasmid (containing the J23100 promoter)(Fig.3) to express the Bs2 protein. In order to expand its application in facultative anaerobic bacteria, we used facultative anaerobic <span class="italic">E.coli</span> strain BL21 as expression vector to express Bs2 protein.(Fig.4) After 48 hours of cultivation, the excitation wavelength was about 400 nm and the emission wavelength was about 525 nm (Fig.5).</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/contribution/fig-3.webp" alt="Construction maps of plasmids of pET29a-bs2" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig.3 Construction maps of plasmids of pET29a-<span class="italic">bs2</span> (containing the J23100 promoter)</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/contribution/fig-4.webp" alt="Picture of solid medium UV" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig.4 Picture of solid medium UV</p>
+        <p><span class="italic">E.coli</span> BL21/pET29a-<span class="italic">bs2</span> (containing the J23100 promoter) on LB solid medium with Kanamycin (50 μg/mL) and IPTG (0.2 mM), incubated at 37℃ for 24h. Image was acquired under UV and by fluorescence microscopy during the exponential growth phase when OD<sub>600</sub>≈0.8.</p>
+        
+        <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;">
+          <img src="https://static.igem.wiki/teams/5809/contribution/fig-5a.webp" alt="Excitation wavelength" style="display: block; margin: 0 auto; max-width: 45%; height: auto;">
+          <img src="https://static.igem.wiki/teams/5809/contribution/fig-5b.webp" alt="Emission wavelength" style="display: block; margin: 0 auto; max-width: 45%; height: auto;">
+        </div>
+        <p class="strong textCenter pt-3">Fig.5 Excitation maximum and emission peak (RFU: Relative fluorescence unit).</strong> The Ex Wavelength in nm (Em: 520) indicates that there is one peak values of excite wavelength and it is 400 nm. The Em Wavelength in nm (Ex: 400 nm) shows excluding the impact of three peaks value of excite wavelength, the emission wavelength is around 525 nm.</p>
+      </div>
+    </section>
+
+    <section id="expression">
+      <h2 >(2)The expression of Bs2 protein in facultative anaerobic bacteria</h2>
+      <div class="section-content">
+        <p>According to the measured excitation/emission wavelength, we measured the change of unit fluorescence intensity of <span class="italic">E.coli</span> BL21 harboring pET29a-<span class="italic">bs2</span> plasmid (containing J23100 promoter) by controlling the culture temperature and time. After entering the logarithmic growth phase (OD<sub>600</sub>≈0.5), IPTG was added to <span class="italic">E.coli</span> harboring pET29a-<span class="italic">bs2</span> plasmid (including J23100 promoter) to induce Bs2 gene expression. OD<sub>600</sub> and fluorescence intensity were measured every 1h, and OD<sub>600</sub> and fluorescence intensity were measured every 2h after entering the stationary phase.The unit fluorescence intensity of Bs2 in <span class="italic">E.coli</span> BL21 was determined (Fig 4).</p>
+        
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+          <div style="width: 100%; text-align: center;">
+            <img src="https://static.igem.wiki/teams/5809/contribution/fig-6a.webp" alt="RFU and RFU/OD600 at 20°C" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+            <p class="strong textCenter pt-3">A. 20℃</p>
+          </div>
+          <div style="width: 100%; text-align: center;">
+            <img src="https://static.igem.wiki/teams/5809/contribution/fig-6b.webp" alt="RFU and RFU/OD600 at 30°C" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+            <p class="strong textCenter pt-3">B. 30℃</p>
+          </div>
+          <div style="width: 100%; text-align: center;">
+            <img src="https://static.igem.wiki/teams/5809/contribution/fig-6c.webp" alt="RFU and RFU/OD600 at 37°C" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+            <p class="strong textCenter pt-3">C. 37℃</p>
+          </div>
+        </div>
+        <p class="strong textCenter pt-3">(Fig.6). RFU and RFU/OD<sub>600</sub> under the growth curve of <span class="italic">E.coli</span> harboring pET29a-<span class="italic">bs2</span> plasmid (including J23100 promoter) at different temperatures.</strong> (A) 20℃; (B) 30℃. (C) 37℃. (A)-(B) indicates that OD<sub>600</sub> has the minimal fluctuation at 37℃, however at 30℃ MFI maintained the highest than the other two.</p>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block page_content_js %}
+<script src="{{ url_for('static', filename = 'js/template.js') }}"></script>
+{% endblock %}

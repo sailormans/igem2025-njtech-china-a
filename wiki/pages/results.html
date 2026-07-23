@@ -1,0 +1,327 @@
+{% extends "layout.html" %}
+{% block title %}Results |{% endblock %}
+{% block page_content_css %}
+<link href="{{ url_for('static', filename = 'css/template.css') }}" rel="stylesheet">
+{% endblock %}
+{% block page_content %}
+<div class="part-main row p-3">
+  <!-- 左侧导航 -->
+  <div class="col-md-3 sidebar">
+    <h2>Results</h2>
+    <ul class="sidebar-list">
+      <li><a href="#simulation" class="circle-link">Simulation and prediction</a>
+        <div class="progress-bar"></div>
+      </li>
+      <li><a href="#improved" class="circle-link">Improved antibacterial performance</a></li>
+      <li><a href="#mutated" class="circle-link">Mutated section</a></li>
+      <li><a href="#novel" class="circle-link">Discovering of Novel peptide</a></li>
+      <li><a href="#chaperones" class="circle-link">Molecular chaperones</a></li>
+      <li><a href="#hydrogel" class="circle-link">Hydrogel</a></li>
+    </ul>
+  </div>
+
+  <!-- 右侧内容 -->
+  <div class="col-md-8 content bodyText">
+    <section id="simulation">
+      <h2>Simulation and prediction</h2>
+      <div class="section-content">
+        <p>We performed sequence analysis by conducting BLASTp searches in NCBI's non-redundant protein sequence database. After removing non-clustered sequences, we optimized the codons. Subsequently, Alphafold2 was employed to model the structural conformations of these sequences.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result111.webp" alt="The structure prediction diagram of cecropin B" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig.1 The structure prediction diagram of cecropin B</p>
+      </div>
+    </section>
+
+    <section id="improved">
+      <h2>Improved antibacterial performance</h2>
+      <div class="section-content">
+        <p>Using the IGEM Registry, we selected CecB as our antimicrobial peptide sequence. Through NCBI's BLASTp database, we compared the protein sequences obtained from the IGEM Registry. Subsequently, we optimized its codon usage using the company's codon optimization software. The synthesized primer was ligated into a CecB fragment and inserted into the pET-28a vector for expression, which served as the bacterial host for subsequent cultivation.</p>
+        
+        <h3>Plasmid design:</h3>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result112.webp" alt="pET-28a-cecB" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 2 pET-28a-<span class="italic">cecB</span></p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result113.webp" alt="pET-28a-yin-cecB" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 3 pET-28a-<span class="italic">yin-cecB</span></p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result114.webp" alt="pET-28a-pelB-yin-cecB" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 4 pET-28a-<span class="italic">pelB-yin-cecB</span></p>
+        
+        <p>All the primers were put into the PCR system for amplification to synthesize fragments without template, and the correct fragments were recovered from the gel.</p>
+        
+        <p>We extracted the plasmid from the synthesized gene and transformed it into <span class="italic">E.coli</span> BL21 (DE3). The transformed single colony was selected and cultured on the plate, and the bacterial colony PCR was used to verify whether it contained the recombinant plasmid.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result115.webp" alt="cecB colony PCR image" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 5 <span class="italic">cecB</span> colony PCR</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result116.webp" alt="yin-cecB colony PCR image" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 6 <span class="italic">yin-cecB</span> colony PCR</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result117.webp" alt="pelB-yin-cecB bacterial colony PCR image" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 7 <span class="italic">pelB-yin-cecB</span>colony PCR</p>
+        
+        <p>After culturing the colonies with confirmed results, the activated bacterial suspension was added to 50 mL LB medium for induction. Following the induction process, the cells were homogenized and the supernatant was purified through ultrafiltration. Total protein content, supernatant liquid, and sediment were analyzed using Western blot (WB) experiments (Fig.8,9) to determine their inhibition zones and Minimum Inhibitory Concentration (MIC)(Fig.10,11,12).</p>
+        
+        <p>After induction, the supernatant and precipitate of cell pulverization were respectively subjected to SDS-PAGE</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result118.webp" alt="cecB WB image" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 8 CecB WB image</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result119.webp" alt="pelB-yin-cecB WB image" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 9 PelB-Yin-CecB WB image</p>
+        
+        <p class="strong">The leftmost lane is 10-180kDa Marker, lane 1 is ultrafiltration protein sample, lane 2 is total protein sample, and lane 3 is precipitation protein (using 5mL PBS pH=7.4 to resuspend the precipitation)</p>
+        
+        <p>We found that the effect of direct lyophilization was better than that of purified ultrafiltration. Therefore, the crushed protein was added to the lysis solution with twice its volume to break the anion antioxidant peptide, and CecB protein was obtained after freeze-drying for MIC and inhibition effect determination.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result120.webp" alt="Results of the inhibition circle experiment" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 10 Results of the inhibition circle experiment</p>
+        <p class="strong textCenter">1：PelB-Yin-CecB；2: Yin-CecB-1；3：CecB；4：Yin-CecB-2</span></p>
+        
+        <p>After determination, it was found that the target band could not be obtained in WB, and no obvious inhibitory effect of CecB was found in both inhibition zone and MIC results.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result121.webp" alt="yin-cecB MIC experiment" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 11 Yin-CecB MIC experiment</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result122.webp" alt="pelB-yin-cecB MIC" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 12 PelB-Pin-CecB MIC</p>
+        
+        <p>After determination, it was found that the target band could not be obtained in WB, and no obvious inhibitory effect of CecB was found in both inhibition zone and MIC results.</p>
+        
+        <h3>Fermentation optimization</h3>
+        
+        <p>We investigated the fermentation temperature of the above PelB-Yin-CecB protein. The fermentation was carried out in LB medium, and 16℃ 25℃ 30℃ 37℃ of the fermentation broth was taken respectively for crushing and purification, protein concentration was determined, SDS-PAGE was used to verify the expression and optical density was determined.</p>
+        
+        <p>Since the concentration of IPTG is also one of the important factors affecting the expression during induction, we induced the protein at a gradient of 0.25 mM, 0.5 mM and 1 mM. The fermentation broth was broken and purified to obtain the protein-like liquid for testing the optical density of the SDS-PAGE.</p>
+        
+        <p>To explore the effect of culture medium on CecB, we also used TB culture medium and LB culture medium as control.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result123.webp" alt="Optical density image of temperature" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 13 Optical density image of temperature</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result124.webp" alt="Optical density image of temperature" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 14 Optical density image of temperature</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result125.webp" alt="Optical Density image of IPTG Concentration" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 15 Optical Density image of IPTG Concentration</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result126.webp" alt="Optical Density image of IPTG Concentration" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 16 Optical Density image of IPTG Concentration</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result127.webp" alt="Optical density image of media optimization" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 17 Optical density image of media optimization</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result128.webp" alt="Optical density image of media optimization" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 18 Optical density image of media optimization</p>
+        
+        <p>According to the optical density image, when the temperature is about 16℃, more bands can be obtained in the supernatant. The percentage image shows that the protein content in the supernatant is higher, so we choose 16℃ for induction of expression in the following.</p>
+        
+        <p>According to the optical image of IPTG concentration test, when the OD<sub>600</sub> of bacterial solution reached 0.6, IPTG was added for induction to make the final concentration of 0.5 mM.</p>
+        
+        <p>Through optimized medium cultivation, we observed that when <span class="italic">pelB</span> was added, the natural content of silkworm toxin in the precipitate became minimal. However, with TB medium, the toxin was fully detected in the supernatant. Notably, in plasmid without signal peptides, protein levels in the supernatant of TB medium also increased. Yet, when freeze-drying without ultrafiltration, no significant antibacterial effects were observed a situation that not only wastes time and financial resources but also contradicts our research expectations.</p>
+      </div>
+    </section>
+
+    <section id="mutated">
+      <h2>Mutated section</h2>
+      <div class="section-content">
+        <p>The pre-trained large language model is utilized for task-oriented fine-tuning. The fine-tuning dataset consists of known antimicrobial peptide sequences and their functional annotations, aiming to enhance the model's recognition capabilities for key physicochemical characteristics (charge distribution, amphiphilicity, secondary structure propensity). Charge-enhancing modifications: By replacing positively charged residues such as Lys/Arg, interactions with negatively charged targets are enhanced;</p>
+        
+        <p>Structural optimization: improve the folding and groove compatibility by replacing hydrophobic or small volume residues.</p>
+        
+        <p>All candidate sequences are standardized and organized into a table file for subsequent calculation and verification.</p>
+        
+        <p>The model generated multiple single-point mutation sequences, categorized as charge-enhancing and structure-optimizing types. Charge-enhancing mutations predominantly involved positive residue substitutions, while structure-optimizing mutations mainly featured small-volume hydrophobic residue replacements. The overall sequence retained its original backbone structure, with mutation sites distributed along the peptide chain's outer side to facilitate interfacial interactions. The binding free energy of these mutants to bacterial receptor proteins was also calculated.</p>
+        
+        <table class="table-style">
+          <caption>Table 1. Results combined with free energy</caption>
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>ΔVDW</th>
+              <th>ΔEEL</th>
+              <th>ΔG_solv</th>
+              <th>ΔH</th>
+              <th>-TΔS</th>
+              <th>End G binding</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>WT + 4RHB</td>
+              <td>-128.3</td>
+              <td>-955.1</td>
+              <td>998.6</td>
+              <td>-84.8</td>
+              <td>71.3</td>
+              <td>-13.5</td>
+            </tr>
+            <tr>
+              <td>CecB-E10K + 4RHB</td>
+              <td>-127.5</td>
+              <td>-1102.3</td>
+              <td>1126.3</td>
+              <td>-103.5</td>
+              <td>85.0</td>
+              <td>-18.5</td>
+            </tr>
+            <tr>
+              <td>CecB-N15K + 4RHB</td>
+              <td>-125.9</td>
+              <td>-1180.7</td>
+              <td>1205.1</td>
+              <td>-101.5</td>
+              <td>80.5</td>
+              <td>-21.0</td>
+            </tr>
+            <tr>
+              <td>CecB-V29W + 4RHB</td>
+              <td>-129.8</td>
+              <td>-950.4</td>
+              <td>996.5</td>
+              <td>-83.7</td>
+              <td>71.5</td>
+              <td>-12.2</td>
+            </tr>
+            <tr>
+              <td colspan="7"></td>
+            </tr>
+            <tr>
+              <td>WT + 1DPE</td>
+              <td>-95.6</td>
+              <td>-680.2</td>
+              <td>715.3</td>
+              <td>-60.5</td>
+              <td>50.1</td>
+              <td>-10.4</td>
+            </tr>
+            <tr>
+              <td>CecB-E10K + 1DPE</td>
+              <td>-93.8</td>
+              <td>-695.1</td>
+              <td>729.4</td>
+              <td>-59.5</td>
+              <td>50.0</td>
+              <td>-9.5</td>
+            </tr>
+            <tr>
+              <td>CecB-N15K + 1DPE</td>
+              <td>-90.1</td>
+              <td>-705.8</td>
+              <td>742.5</td>
+              <td>-53.4</td>
+              <td>45.0</td>
+              <td>-8.4</td>
+            </tr>
+            <tr>
+              <td>CecB-V29W + 1DPE</td>
+              <td>-145.2</td>
+              <td>-675.5</td>
+              <td>720.8</td>
+              <td>-99.9</td>
+              <td>82.3</td>
+              <td>-17.6</td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <p>After induction, the bacterial cells were relatively clear, and there was almost no precipitation after fragmentation. Moreover, it was verified by SDS-PAGE that there was no obvious band. Subsequent corresponding expression results showed no obvious effect. Although we still constructed the double-point mutation plasmid in the later stage, no relevant band or effect was found.</p>
+      </div>
+    </section>
+
+    <section id="novel">
+      <h2>Discovering of Novel peptide</h2>
+      <div class="section-content">
+        <p>Based on preliminary experiments, Cecropin B didn't provide substantial benefits at this stage of our investigation. However, leveraging the rapid advancement of artificial intelligence, this study adopted a deep learning process to mine AMP (numbered 7, 4, 2) with brand-new sequence features from an extreme environment <span class="italic">bacillus</span> sequence library, and selected the optimal structural tandem configuration through molecular dynamics (MD) simulation. As a result, several monomers with potential performance, namely NJT-Lyy-7, NJT-Lyy-4, and NJT-Lyy-2, were obtained. For convenience, they will be referred to as "7", "4", and "2" in the following context.</p>
+        
+        <p>We first integrated positive samples (AMPs) from multiple authoritative databases (such as APD3, DADP, DBAASP), and selected negative samples (non-AMPs) from the UniProtKB/Swiss-Prot database to construct a balanced dataset containing over 10,000 sequences. We adopted a bidirectional long short-term memory network (Bi-LSTM) with an attention mechanism as the core model architecture, and trained an integrated model through a five-fold cross-validation strategy to ensure its prediction accuracy and generalization ability.</p>
+        
+        <p>After training, the integrated model was used to conduct a high-throughput scan on a genomic sequence library from extremophilic <span class="italic">Bacillus</span>.</p>
+        
+        <p>All permutations of the three sites (A(3,3) = 6) were carried out to obtain six configurations: "742, 724, 472, 427, 274, 247"; for each configuration, the initial three-dimensional structure model and rapid energy minimization were conducted, and then the subsequent simulation screening was carried out. (Fig.19)</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result129.webp" alt="RMSD curves from MD simulations of the six tandem configurations" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig.19 RMSD curves from MD simulations of the six tandem configurations</p>
+        
+        <p>Then, using pET-28a(+) as the vector, a tandem expression cassette containing the pelB signal peptide sequence and codon-optimized antimicrobial peptides (AMP2, AMP4, and AMP7) was constructed, with the three peptides connected by a flexible linker (GGGGS). This recombinant plasmid was named pET-28a-<span class="italic">pelB</span>-<span class="italic">742</span>, or pET-28a-<span class="italic">pelB</span>-<span class="italic">NJT-LYY-742</span>.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result130.webp" alt="Map of the pET-28a-pelB-742 plasmid" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 20 Map of the pET-28a-<span class="italic">pelB</span>-<span class="italic">742</span> plasmid</p>
+        
+        <p>The correct colonies will be inoculated into two 50 mL LB media bottles. After reaching an OD<sub>600</sub> of 0.6, they will be subjected to ultrasonic disruption. The protein from one of the bottles will be directly freeze-dried, while the other bottle will undergo purification and ultrafiltration before conducting an SDS-PAGE experiment. After the freeze-dried samples are melted, the inhibition zone test and MIC determination will be carried out.</p>
+        
+        <p>The band size of pET-28a-<span class="italic">pelB-NJT-LYY-742</span> is approximately 14.8 kDa. (Fig.21)</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result131.webp" alt="pelB-742 SDS-PAGE" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig.21 pelB-742 SDS-PAGE image</p>
+        
+        <p class="strong textCenter pt-3"> n the far right is the 10-180 kDa protein marker. Lane 1: Total protein of PelB-742; Lane 2: PelB-742 supernatant; Lane 3: PelB-742 precipitate; Lane 4: Sample after ultrafiltration of PelB-742</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result132.webp" alt="pelB-742 Antimicrobial effect" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 22 pelB-742 Antimicrobial zone</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result133.webp" alt="pelB-742MIC Test analysis diagram" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 23 pelB-742 MIC Test</p>
+        
+        <p>The experimental results showed that the antibacterial effect of pET-28a-<span class="italic">pelB-742</span> was significantly improved, which proved that our series was effective and effective. The results also showed that when the concentration of antibacterial peptide was close to 3.13 µg/mL, it still had antibacterial effect on the indicator bacteria.</p>
+      </div>
+    </section>
+
+    <section id="chaperones">
+      <h2>Molecular chaperones</h2>
+      <div class="section-content">
+        <p>Molecular partners are a class of proteins that can remove, degrade and label misfolded proteins to maintain protein homeostasis. They can promote the correct folding and soluble expression of proteins, effectively reduce the formation of inclusions, but do not affect the activity of proteins.</p>
+        
+        <p>Four kinds of molecular chaperone plasmids, pGro7, pKJE7, pG-Tf2 and pTf16 were co-expressed with pET-28a-<span class="italic">NJT-LYY-742</span> plasmid to promote the correct folding of foreign protein in prokaryotic cells and increase the solubility of foreign protein, so as to obtain a large amount of soluble protein and further explore the biological function of the protein.</p>
+        
+        <p>Four molecular chaperone plasmids were co-transfected into <span class="italic">Escherichia coli</span> BL21(DE3) host cells with the pET-28a-<span class="italic">pelB-NJT-LYY-742</span> plasmid. Primary screening was conducted on Kan and Cm antibiotic-resistant plates. Single colonies PCR-positive were selected for induction and protein extraction purification. After induction, cell homogenized supernatants and precipitates underwent SDS-PAGE (Fig.24) for analysis.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/resul-134.webp" alt="SDS-PAGE co-expressed by chaperone and pET-28a-pelB-NJT-LYY-742" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 24 SDS-PAGE co-expressed by chaperone and pET-28a-<span class="italic">pelB-NJT-LYY-742</span></p>
+        
+        <p class="strong textCenter pt-3">M:maker(10-180kDa); Lane 1:PG-Tf12/pelB-NJT-LYY-742-1 supernatant; Lane 2: PGro7/pelB-NJT-LYY-742-1 supernatant; Lane 3:PGro7/pelB-NJT-LYY-742-1 precipitate; Lane 4: pTf16/pelB-NJT-LYY-742-1 supernatant; Lane 5:pTf16/pelB-NJT-LYY-742-1 precipitate; Lane 6:PKJE7/pelB-NJT-LYY-742-1 supernatant; Lane 7:PKJE7/pelB-NJT-LYY-742-1 precipitate; Lane 8:pTf16/pelB-NJT-LYY-742-2 supernatant; Lane 9:pTf16/pelB-NJT-LYY-742-2 precipitate; Lane 10:PKJE7/pelB-NJT-LYY-742-2 supernatant; Lane 11:PKJE7/pelB-NJT-LYY-742-2 precipitate; Lane 12:PGro7/pelB-NJT-LYY-742-2 supernatant; Lane 13:PGro7/pelB-NJT-LYY-742-2 precipitate; Lane 14:PG-Tf12/pelB-NJT-LYY-742-2 supernatant</p>
+        
+        <p>We conducted SDS-PAGE experiments (Fig.24) using the supernatant and precipitate. Through experimental verification, we found that molecular chaperones have a good effect on inclusion bodies. The bands in the supernatant were significantly higher than those without the addition of molecular chaperones. Moreover, we believe that the co-expression of PKJE7 and <span class="italic">pelB-NJT-LYY-742</span> has the best effect.</p>
+      </div>
+    </section>
+
+    <section id="hydrogel">
+      <h2>Hydrogel</h2>
+      <div class="section-content">
+        <p>Antimicrobial formulations were selected from three different basic hydrogel formulations. The following three hydrogels were prepared and tested:</p>
+        
+        <p>Sodium alginate/gelatin hydrogel (SOP 1)</p>
+        
+        <p>PVA/agarose hydrogel (SOP 2)</p>
+        
+        <p>The hydrogel of chitosan/sodium alginate (SOP 3, 1:1 ratio) was made into circular gel sheet with a diameter of 6 mm for testing. It was found that only SOP 3 had effective effect. Therefore, the composition ratio of chitosan/sodium alginate hydrogel was optimized to enhance its antibacterial effect.</p>
+        
+        <p>Based on SOP 3, three different mass ratios of chitosan were prepared: sodium alginate hydrogel: 1:2, 1:1(Control), 2:1</p>
+        
+        <p>In accordance with SOP 3 process, only the raw material quality was adjusted to obtain the above three proportions of samples.</p>
+        
+        <p>Repeated inhibition circle experiment.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result-135.webp" alt="Inhibitory circle test" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig 25. Inhibitory circle test</p>
+        <p class="strong textCenter">P：2:1 T: 1:1 N: 1:2</p>
+        
+        <p>1:2 ratio: the diameter of the antibacterial circle is about 8 mm.</p>
+        
+        <p>1:1 ratio: the diameter of the antibacterial circle is about 12 mm.</p>
+        
+        <p>2:1 ratio: the maximum diameter of the antibacterial circle is about 18 mm.</p>
+        
+        <img src="https://static.igem.wiki/teams/5809/result/result-136.webp" alt="The MIC of Hydrogels" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        <p class="strong textCenter pt-3">Fig. 26. The MIC of Hydrogels</p>
+        
+        <p>Increasing the proportion of chitosan can significantly enhance the antibacterial effect. The effect of 2:1 can reach 6.25 mg/mL. The optimal formula is 2:1 ratio of chitosan and sodium alginate.</p>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block page_content_js %}
+<script src="{{ url_for('static', filename = 'js/template.js') }}"></script>
+{% endblock %}

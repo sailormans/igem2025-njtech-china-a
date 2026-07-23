@@ -1,0 +1,806 @@
+{% extends "layout.html" %}
+{% block title %}Experiments |{% endblock %}
+{% block page_content_css %}
+<link href="{{ url_for('static', filename = 'css/template.css') }}" rel="stylesheet">
+{% endblock %}
+{% block page_content %}
+<div class="part-main row p-3">
+  <!-- 左侧导航 -->
+  <div class="col-md-3 sidebar">
+    <h2>Experiments</h2>
+    <ul class="sidebar-list">
+      <li><a href="#lb-medium" class="circle-link">Preparation of LB Medium</a>
+        <div class="progress-bar"></div>
+      </li>
+      <li><a href="#plasmid-cloning" class="circle-link">Anion Antioxidant Peptide Protection Construction</a></li>
+      <li><a href="#gibson-assembly" class="circle-link">Gibson Assembly and Heat Shock Transformation</a></li>
+      <li><a href="#product-purification" class="circle-link">Product Purification</a></li>
+      <li><a href="#mutant-module" class="circle-link">Construction of Mutant Module Plasmid</a></li>
+      <li><a href="#colony-pcr" class="circle-link">Colony PCR and Sequencing</a></li>
+      <li><a href="#expand-cultivation" class="circle-link">Expand Cultivation, Induce</a></li>
+      <li><a href="#protein-extraction" class="circle-link">Bacterial Cell Collection Protein Extraction</a></li>
+      <li><a href="#protein-purification" class="circle-link">Protein Purification</a></li>
+      <li><a href="#sds-page" class="circle-link">SDS-PAGE Electrophoresis Verification</a></li>
+      <li><a href="#edpng-cleavage" class="circle-link">EDPNG Cleavage Reaction System</a></li>
+      <li><a href="#lyy-construction" class="circle-link">LYY Plasmid Module Construction</a></li>
+      <li><a href="#tandem-modules" class="circle-link">Tandem Modules</a></li>
+      <li><a href="#bipartite-transformation" class="circle-link">Bipartite Transformation</a></li>
+    </ul>
+  </div>
+
+  <!-- 右侧内容 -->
+  <div class="col-md-8 content bodyText">
+
+
+    <section id="lb-medium">
+      <h2>Preparation of LB Medium</h2>
+      <div class="section-content">
+        <table class="table-style">
+          <caption>Table 1 LB Culture Medium Formula</caption>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Concentration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Trypsin</td>
+              <td>10 g/L</td>
+            </tr>
+            <tr>
+              <td>Sodium chloride</td>
+              <td>10 g/L</td>
+            </tr>
+            <tr>
+              <td>Yeast</td>
+              <td>5 g/L</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="plasmid-cloning">
+      <h2>Anion Antioxidant Peptide Protection Construction of Plasmid Cloning Fragments</h2>
+      <div class="section-content">
+        <p>Anion Antioxidant Peptide and PelB were cloned separately from plasmids stored in the laboratory. CecB was cloned from the synthesized pET-28a(+)-<span class="italic">cecB</span> plasmid.</p>
+
+        <table class="table-style">
+          <caption>Table 2 Primers Used in Experiments</caption>
+          <thead>
+            <tr>
+              <th>Primers</th>
+              <th>Sequence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CecB-R</td>
+              <td>CCTTTCGGGCTTTGTTAGCAG</td>
+            </tr>
+            <tr>
+              <td>CecB-F</td>
+              <td>GACCCGAACGGTatgAAGT</td>
+            </tr>
+            <tr>
+              <td>Yin-F</td>
+              <td>GAATTCGAGatgGATGCTCAAGAAAAACTAGAGATAGAAGC</td>
+            </tr>
+            <tr>
+              <td>ZT-F</td>
+              <td>CTGCTAACAAAGCCCGAAAGG</td>
+            </tr>
+            <tr>
+              <td>ZT-C-R</td>
+              <td>ACTTcatACCGTTCGGGTCGAGCTCGAATTCGGATCCG</td>
+            </tr>
+            <tr>
+              <td>ZT-Y-R</td>
+              <td>CTAGTTTTTCTTGAGCATCGAGCTCGAATTCGGATCCG</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="table-style">
+          <caption>Table 3 Reaction System</caption>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2 × Phanta SE Buffer</td>
+              <td>25 µL</td>
+            </tr>
+            <tr>
+              <td>Upstream primer (10 μM)</td>
+              <td>2 µL</td>
+            </tr>
+            <tr>
+              <td>Downstream primer (10 μM)</td>
+              <td>2 µL</td>
+            </tr>
+            <tr>
+              <td>Phanta SE Super-Fidelity DNA Polymerase</td>
+              <td>1 µL</td>
+            </tr>
+            <tr>
+              <td>Template DNA</td>
+              <td>x µL</td>
+            </tr>
+            <tr>
+              <td>ddH<sub>2</sub>O</td>
+              <td>Up to 50 µL</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="table-style">
+          <caption>Table 4 Standard Reaction Procedure</caption>
+          <thead>
+            <tr>
+              <th>Loop steps</th>
+              <th>Temperature</th>
+              <th>Time</th>
+              <th>Number of loops</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pre-denaturation</td>
+              <td>98℃</td>
+              <td>30 sec</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Denaturation</td>
+              <td>98℃</td>
+              <td>10 sec</td>
+              <td>28-35 cycles</td>
+            </tr>
+            <tr>
+              <td>Annealing</td>
+              <td>55℃</td>
+              <td>5 sec</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Extend</td>
+              <td>72℃</td>
+              <td>5 - 10 sec/kb</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Completely extended</td>
+              <td>72℃</td>
+              <td>1 min</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="gibson-assembly">
+      <h2>Gibson Assembly and Heat Shock Transformation</h2>
+      <div class="section-content">
+        <ol>
+          <li>Add appropriate fragments and carriers, add ddH<sub>2</sub>O to prepare the system to 5 µL, add 2 × CE Mix 5 µL. The process uses the Novagen ClonExpress Ultra One Step Cloning Kit V2 kit.</li>
+          <li><strong>Heat Shock Transformation:</strong>
+            <ul style="list-style-type: lower-alpha; margin-left: 20px;">
+              <li>Take competent cells BL21 (DE3) out of the -80℃ freezer and place them on ice.</li>
+              <li>After competent cells thaw (about 5 min), add 10 µL plasmid to each 100 µL competent cells and incubate on ice for 30 min.</li>
+              <li>Heat shock at 42℃ for 90 seconds, then immediately take them out and place back on ice for 2-3 min.</li>
+              <li>In the heat-stimulated competent cells add 1 mL of antibiotic-free LB liquid medium and incubate on a 37℃ shaker for 1 hour.</li>
+              <li>Take 1 mL and mix the remaining 100 µL bacterial solution uniformly and spread it on LB solid medium containing the corresponding antibiotics.</li>
+              <li>Invert the LB solid medium and incubate in a constant temperature incubator at 37℃ overnight.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="product-purification">
+      <h2>Product Purification</h2>
+      <div class="section-content">
+        <p>Mix 10× DNA loading buffer with PCR amplification products at a 1:10 ratio, gently mix and perform 1% agarose gel electrophoresis using 1× TAE buffer. Run at approximately 30 min under 105 V. Observe the bands under a UV lamp to see if they match the size of the target fragment. Recover the target fragment based on gel operation. The DNA purification kit uses FastPureR Gel DNA Extraction Mini Kit (Nanjing Vazyme Enzyme Biotechnology Co., Ltd.), specific experimental steps are detailed in [Protocol]. Store the purified product in a -20℃ refrigerator for later use.</p>
+      </div>
+    </section>
+
+    <section id="mutant-module">
+      <h2>Construction of Mutant Module Plasmid</h2>
+      <div class="section-content">
+        <table class="table-style">
+          <caption>Table 5 Primers Used in the Experiment</caption>
+          <thead>
+            <tr>
+              <th>Primer</th>
+              <th>Sequence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CecB-E10K-F</td>
+              <td>TAAAAAGATAaagAAAATGGGTCGTAATATTCGCAAC</td>
+            </tr>
+            <tr>
+              <td>CecB-E10K-R</td>
+              <td>GACCCATTTTcttTATCTTTTTAAATACTTTCCACTTcatACCG</td>
+            </tr>
+            <tr>
+              <td>CecB-N15K-F</td>
+              <td>ATGGGTCGTAAgATTCGCAACGGCAT</td>
+            </tr>
+            <tr>
+              <td>CecB-N15K-R</td>
+              <td>GTTGCGAATcTTACGACCCATTTTTTCTATCTTT</td>
+            </tr>
+            <tr>
+              <td>CecB-P25A-F</td>
+              <td>GAAGGCGGGTgctGCAATCGCCGTTTT</td>
+            </tr>
+            <tr>
+              <td>CecB-P25A-R</td>
+              <td>GGCGATTGCagcACCCGCCTTCACGATG</td>
+            </tr>
+            <tr>
+              <td>CecB-V29W-F</td>
+              <td>GCAATCGCCtggTTGGGCGAGGCGAAAG</td>
+            </tr>
+            <tr>
+              <td>CecB-V29W-R</td>
+              <td>TCGCCCAAccaGGCGATTGCCGGACC</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="table-style">
+          <caption>Table 6 Experimental Reaction System</caption>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2 × Phanta SE Buffer</td>
+              <td>25 µL</td>
+            </tr>
+            <tr>
+              <td>Upstream primer (10 μM)</td>
+              <td>2 µL</td>
+            </tr>
+            <tr>
+              <td>Downstream primer (10 μM)</td>
+              <td>2 µL</td>
+            </tr>
+            <tr>
+              <td>Phanta SE Super-Fidelity DNA Polymerase</td>
+              <td>1 µL</td>
+            </tr>
+            <tr>
+              <td>Template DNA</td>
+              <td>x µL</td>
+            </tr>
+            <tr>
+              <td>ddH<sub>2</sub>O</td>
+              <td>Up to 50 µL</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="table-style">
+          <caption>Table 7 Specific Reaction Procedures</caption>
+          <thead>
+            <tr>
+              <th>Loop steps</th>
+              <th>Temperature</th>
+              <th>Time</th>
+              <th>Number of loops</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pre-denaturation</td>
+              <td>98℃</td>
+              <td>30 sec</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Denaturation</td>
+              <td>98℃</td>
+              <td>10 sec</td>
+              <td>28-35 cycles</td>
+            </tr>
+            <tr>
+              <td>Annealing</td>
+              <td>55℃</td>
+              <td>5 sec</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Extend</td>
+              <td>72℃</td>
+              <td>5 - 10 sec/kb</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Completely extended</td>
+              <td>72℃</td>
+              <td>1 min</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>PCR reaction is complete, add 1 μL <span class="italic">Dpn</span> I and 5 μL 10×EC Buffer for demethylation heat at 37°C for 40 min, then heat at 80°C for 20 min. After digestion, take 5 μL for AGE(agarose gel electrophoresis).</p>
+      </div>
+    </section>
+
+    <section id="colony-pcr">
+      <h2>Colony PCR</h2>
+      <div class="section-content">
+        <p>Signal peptide PelB and anionic antioxidant peptide colony PCR verification primers and systems are as follows, T7 and T7t are used to verify the presence of signal peptide part and the target gene of anionic antioxidant peptide on the plasmid.</p>
+
+        <table class="table-style">
+          <caption>Table 8 Primers Used in the Experiment</caption>
+          <thead>
+            <tr>
+              <th>Primers</th>
+              <th>Sequence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>T7</td>
+              <td>TAATACGACTCACTATAGGG</td>
+            </tr>
+            <tr>
+              <td>T7t</td>
+              <td>GCTAGTTATTGCTCAGCGG</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="table-style">
+          <caption>Table 9 Colony PCR Reaction System</caption>
+          <thead>
+            <tr>
+              <th>Composition</th>
+              <th>Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2×Rapid Taq Master Mix</td>
+              <td>5 µL</td>
+            </tr>
+            <tr>
+              <td>Upstream Primer (10 µM)</td>
+              <td>0.4 µL</td>
+            </tr>
+            <tr>
+              <td>Downstream Primer (10 µM)</td>
+              <td>0.4 µL</td>
+            </tr>
+            <tr>
+              <td>Colony</td>
+              <td>Not counted</td>
+            </tr>
+            <tr>
+              <td>ddH<sub>2</sub>O</td>
+              <td>Up to 10 µL</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ol>
+          <li>Prepare the PCR reaction mixture according to the above system.</li>
+          <li>From multiple single colonies selected from the culture dishes after transformation, immerse them separately into the reaction systems of sterile eight-tube racks.</li>
+          <li>After the reaction is complete and verified through AGE(agarose gel electrophoresis). If fragments of the corresponding size are present, picking the single colony for culturing, then transfer it to liquid medium. Store the strains in a 1:1 glycerol and bacterial solution, and the rest can be sent for sequencing.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="expand-cultivation">
+      <h2>Expand Cultivation, Induce</h2>
+      <div class="section-content">
+        <ol>
+          <li>After successful sequencing, place the reserved strains in a liquid culture medium containing 5 mL LB (50 µg/mL Kan) in a shaking tube, and incubate for about 5 hours.</li>
+          <li>Take 1-2 mL of bacterial liquid from the shaking tube, and transfer it to a flask containing 50 mL LB (50 µg/mL Kan).</li>
+          <li>Shake at 37℃, 200 rpm until OD<sub>600</sub>=0.6</li>
+          <li>Add IPTG with a final concentration of 0.5 mM to the flask on a clean bench.</li>
+          <li>18℃, Incubate at 200 rpm for 20 h.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="protein-extraction">
+      <h2>Bacterial Cell Collection Protein Extraction</h2>
+      <div class="section-content">
+        <ol>
+          <li><strong>Cell collection:</strong> After induction, centrifuging the culture at 8000 rpm for 5 min, discard the supernatant. Add 10 mL of PBS with pH 7.0 to the centrifuge tube, suspend the cells to wash away the medium, and centrifuge again at 8000 rpm for 5 min, discard the supernatant. Repeat this step 3 times, then add 10 mL of PBS with pH 7.0 to resuspend the cells.</li>
+          <li>Place the centrifuge tube in an ultrasonicator with a power of approximately 250 W, ultrasonicate for 3 s followed by a 5 s interval, for a total of 10 min. Utilize the high-frequency vibration of the ultrasound to break down the cell walls until the bacterial liquid becomes clear.</li>
+          <li>After ultrasonication, centrifuge at 4°C, 12000 rpm for 30 min to separate the supernatant and precipitate.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="protein-purification">
+      <h2>Protein Purification</h2>
+      <div class="section-content">
+        <ol>
+          <li>Prepare the nickel column (stored in 20% alcohol), wait for the alcohol to evaporate, and sequentially add 5 mL Buffer A (20 mM imidazole), 3 mL Buffer B (250 mM imidazole), 5 mL Buffer A to wash the column.</li>
+          <li>Add the crude enzyme solution and repeat the adsorption 3 times, wash with 5 mL Buffer A to remove impurity proteins. Then add 5 mL Buffer B and pour into the pre-marked beaker to obtain the target protein.</li>
+          <li>Separately add 5 mL Buffer B, 5 mL Buffer A, 5 mL H<sub>2</sub>O clean the nickel column, and seal the column with 20% alcohol.</li>
+          <li>Pour the crude enzyme solution from the beaker into the ultrafiltration tube (sealed with 20% alcohol), and centrifuge at 4℃, 6500 rpm for 30 min. If the final concentrated volume of the pure enzyme solution exceeds 500~700 µL, centrifuge for an additional 5~15 min to increase protein concentration.</li>
+          <li>After completion, aspirate the upper layer and rinse the ultrafiltration tube with up water.</li>
+          <li>Fill the ultrafiltration tube with 0.1 mM NaOH, and soak at 4℃ for 1 h. Then centrifuge at 6500 rpm for 15 min.</li>
+          <li>The pure enzyme solution after concentration is stored in a -20℃ freezer, and the ultrafiltration tubes are preserved with 20% alcohol.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="sds-page">
+      <h2>SDS-PAGE Electrophoresis Verification</h2>
+      <div class="section-content">
+        <p>According to the SDS-PAGE electrophoresis method in the [protocol], samples are prepared based on protein concentration, and SDS-PAGE electrophoresis is performed on the supernatant, precipitate, and purified enzyme solution to observe whether bands corresponding to the target protein are present.</p>
+      </div>
+    </section>
+
+    <section id="edpng-cleavage">
+      <h2>EDPNG Cleavage Reaction System</h2>
+      <div class="section-content">
+        <p>Under the condition of a volume ratio of 2:1, the lysis solution was added to all purified liquids. The lysis solution included: 1.86 M hydroxylamine hydrochloride solution and 100 mM Tris-HCl, pH=9.0. After the reaction system was prepared, it was placed at 45℃ for 4 hours of reaction. After the reaction was completed, 1 M HCl solution was added to adjust the pH to 7.0 to terminate the reaction. After the reaction was terminated for a period of time, all reaction solutions were added to the ultrafiltration tube to obtain the upper liquid for subsequent experiments.</p>
+      </div>
+    </section>
+
+    <section id="lyy-construction">
+      <h2>LYY Plasmid Module Construction</h2>
+      <div class="section-content">
+        <h3>Signal Peptide Section</h3>
+        <p>Signal peptide PelB comes from pET-28a(+)-<span class="italic">pelB-yin-cecB</span>. LYY-7, LYY-4, LYY-2 come from plasmids synthesized by the company (General Biol).</p>
+
+        <table class="table-style">
+          <caption>Table 10 Primers Used in the Experiment</caption>
+          <thead>
+            <tr>
+              <th>Primers</th>
+              <th>Sequence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ZT-R</td>
+              <td>CGCCATTGCCGGCT</td>
+            </tr>
+            <tr>
+              <td>NJT-LYY-7-F</td>
+              <td>CTGCGCAGCCGGCAATGGCGTGGACACCCGCTCTATC</td>
+            </tr>
+            <tr>
+              <td>NJT-LYY-7-R</td>
+              <td>GCTTCTTTCGCAGCTGCCTCGCACGCACGGGTG</td>
+            </tr>
+            <tr>
+              <td>ZT-F</td>
+              <td>GAGGCAGCTGCGAAAG</td>
+            </tr>
+            <tr>
+              <td>NJT-LYY-4-F</td>
+              <td>CTGCGCAGCCGGCAATGGCGAACGATGTAAATCCAGAAACTACAC</td>
+            </tr>
+            <tr>
+              <td>NJT-LYY-4-R</td>
+              <td>GCTTCTTTCGCAGCTGCCTCACAACGAGAGGTGCACTTG</td>
+            </tr>
+            <tr>
+              <td>NJT-LYY-2-F</td>
+              <td>CTGCGCAGCCGGCAATGGCGTGTACTACAAATACGTTTAGTCTATCAGATTACTG</td>
+            </tr>
+            <tr>
+              <td>NJT-LYY-2-R</td>
+              <td>GCTTCTTTCGCAGCTGCCTCGCACCACGCCATGCAC</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="table-style">
+          <caption>Table 11 Experimental Reaction System</caption>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2 × Phanta SE Buffer</td>
+              <td>25 µL</td>
+            </tr>
+            <tr>
+              <td>Upstream primer (10 μM)</td>
+              <td>2 µL</td>
+            </tr>
+            <tr>
+              <td>Downstream primer (10 μM)</td>
+              <td>2 µL</td>
+            </tr>
+            <tr>
+              <td>Phanta SE Super-Fidelity DNA Polymerase</td>
+              <td>1 µL</td>
+            </tr>
+            <tr>
+              <td>Template DNA</td>
+              <td>x µL</td>
+            </tr>
+            <tr>
+              <td>ddH<sub>2</sub>O</td>
+              <td>Up to 50 µL</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="table-style">
+          <caption>Table 12 Specific Reaction Procedures</caption>
+          <thead>
+            <tr>
+              <th>Loop steps</th>
+              <th>Temperature</th>
+              <th>Time</th>
+              <th>Number of loops</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pre-denaturation</td>
+              <td>98℃</td>
+              <td>30 sec</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Denaturation</td>
+              <td>98℃</td>
+              <td>10 sec</td>
+              <td>28-35 cycles</td>
+            </tr>
+            <tr>
+              <td>Annealing</td>
+              <td>55℃</td>
+              <td>5 sec</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Extend</td>
+              <td>72℃</td>
+              <td>5 - 10 sec/kb</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Completely extended</td>
+              <td>72℃</td>
+              <td>1 min</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>PCR reaction is complete, add appropriate fragments and vector, add ddH<sub>2</sub>O to prepare the system to 5 µL, add 2 × CE Mix 5 µL. The process uses the Novozyme ClonExpress Ultra One Step Cloning Kit V2 kit for recombination transformation.</p>
+
+        <h3>Colony PCR and Sequencing</h3>
+        <p>PelB-NJT-LYY primers and systems for verification are as follows, T7 and T7t are used to verify the presence of signal peptide part and the target gene of anionic antioxidant peptide on the plasmid.</p>
+
+        <table class="table-style">
+          <caption>Table 13 Primer Used in the Experiment</caption>
+          <thead>
+            <tr>
+              <th>Primers</th>
+              <th>Sequence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>T7</td>
+              <td>TAATACGACTCACTATAGGG</td>
+            </tr>
+            <tr>
+              <td>T7t</td>
+              <td>GCTAGTTATTGCTCAGCGG</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="table-style">
+          <caption>Table 14 Culture PCR Reaction System</caption>
+          <thead>
+            <tr>
+              <th>Composition</th>
+              <th>Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2×Rapid Taq Master Mix</td>
+              <td>5 µL</td>
+            </tr>
+            <tr>
+              <td>Upstream Primer (10 µM)</td>
+              <td>0.4 µL</td>
+            </tr>
+            <tr>
+              <td>Downstream Primer (10 µM)</td>
+              <td>0.4 µL</td>
+            </tr>
+            <tr>
+              <td>Colony</td>
+              <td>Not counted</td>
+            </tr>
+            <tr>
+              <td>ddH<sub>2</sub>O</td>
+              <td>Up to 10 µL</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ol>
+          <li>Prepare the PCR reaction mixture according to the above system.</li>
+          <li>From the culture plates incubated overnight after transformation, select multiple single colonies and immerse them separately in reaction systems with sterile tips.</li>
+          <li>After the reaction is complete and verified via AGE(agarose gel electrophoresis), if fragments of the corresponding size are observed, streak the colony plates for further culturing, then transfer them to liquid medium. Preserve the strains with 50% glycerol at a 1:1 ratio, and the remaining ones can be sent for sequencing.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="tandem-modules">
+      <h2>Tandem Modules</h2>
+      <div class="section-content">
+        <p>The predicted combinations were constructed to obtain PelB-NJT-LYY-742.</p>
+
+        <table class="table-style">
+          <caption>Table 15 Primers Used in the Experiment</caption>
+          <thead>
+            <tr>
+              <th>Primer</th>
+              <th>Sequence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>NJT-LYY-7-R</td>
+              <td>GCTTCTTTCGCAGCTGCCTCGCACGCACGGGTG</td>
+            </tr>
+            <tr>
+              <td>ZT-F</td>
+              <td>GAGGCAGCTGCGAAAG</td>
+            </tr>
+            <tr>
+              <td>7&4-F</td>
+              <td>GCACCCGTGCGTGCGAGCTCAACGATGTAAATCCAGAAACTACAC</td>
+            </tr>
+            <tr>
+              <td>NJT-LYY-4-R</td>
+              <td>GCTTCTTTCGCAGCTGCCTCACAACGAGAGGTGCACTTG</td>
+            </tr>
+            <tr>
+              <td>4&2-F</td>
+              <td>GCACCTCTCGTTGTGTCGACTGTACTACAAATACGTTTAGTCTATCAGATTACTG</td>
+            </tr>
+            <tr>
+              <td>NJT-LYY-2-R</td>
+              <td>GCTTCTTTCGCAGCTGCCTCGCACCACGCCATGCAC</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="table-style">
+          <caption>Table 16 Experimental Reaction System</caption>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2 × Phanta SE Buffer</td>
+              <td>25 µL</td>
+            </tr>
+            <tr>
+              <td>Upstream primer (10 μM)</td>
+              <td>2 µL</td>
+            </tr>
+            <tr>
+              <td>Downstream primer (10 μM)</td>
+              <td>2 µL</td>
+            </tr>
+            <tr>
+              <td>Phanta SE Super-Fidelity DNA Polymerase</td>
+              <td>1 µL</td>
+            </tr>
+            <tr>
+              <td>Template DNA</td>
+              <td>x µL</td>
+            </tr>
+            <tr>
+              <td>ddH<sub>2</sub>O</td>
+              <td>Up to 50 µL</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="table-style">
+          <caption>Table 17 Specific Reaction Procedure</caption>
+          <thead>
+            <tr>
+              <th>Loop steps</th>
+              <th>Temperature</th>
+              <th>Time</th>
+              <th>Number of loops</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pre-denaturation</td>
+              <td>98℃</td>
+              <td>30 sec</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Denaturation</td>
+              <td>98℃</td>
+              <td>10 sec</td>
+              <td>28-35 cycles</td>
+            </tr>
+            <tr>
+              <td>Annealing</td>
+              <td>55℃</td>
+              <td>5 sec</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Extend</td>
+              <td>72℃</td>
+              <td>15 sec/kb</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Completely extended</td>
+              <td>72℃</td>
+              <td>1 min</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>PCR reaction is complete after, add appropriate fragments and vectors, add ddH<sub>2</sub>O to prepare the system to 5 µL, add 2 × CE Mix 5 µL. Process uses Novagen ClonExpress Ultra One Step Cloning Kit V2 kit for recombination heat shock transformation and sends to the company for sequencing.</p>
+      </div>
+    </section>
+
+    <section id="bipartite-transformation">
+      <h2>Bipartite Transformation</h2>
+      <div class="section-content">
+        <ol>
+          <li>Mix the molecular chaperone plasmid with pET-28a(+)-<span class="italic">cecB</span> plasmid in equal amounts.</li>
+          <li>Heat shock transformation:
+            <ul style="list-style-type: lower-alpha; margin-left: 20px;">
+              <li>Take the competent cells BL21 (DE3) out of the -80℃ freezer and place them on ice.</li>
+              <li>Competent cells after thawing (about 10 min), add 10 µL of the mixed plasmid to each 100 µL of competent cells and chill on ice for 30 min.</li>
+              <li>Heat shock at 42℃ for 90 seconds, immediately transfer back to ice and incubate for 2-3 min.</li>
+              <li>Add 700 µL of antibiotic-free LB liquid medium to the heat-shocked competent cells and incubate on a shaker at 37℃ for 1 hour.</li>
+              <li>Take 100 µL of the bacterial solution and spread it on LB solid medium containing the corresponding antibiotic.</li>
+              <li>Invert the solid medium and incubate overnight at 37℃ in a constant temperature incubator.</li>
+            </ul>
+          </li>
+          <li>After heat shock transformation, use LB plates containing dual resistance (Cm, Kan) for initial screening. Invert the plates and incubate at 37℃ for 12 h to verify colony selection.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block page_content_js %}
+<script src="{{ url_for('static', filename = 'js/template.js') }}"></script>
+{% endblock %}

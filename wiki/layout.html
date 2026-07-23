@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" href="https://static.igem.wiki/teams/5809/footer/favicon.svg" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+
+  <!-- Bootstrap CSS -->
+  <link href="{{ url_for('static', filename = 'bootstrap.min.css') }}" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link href="{{ url_for('static', filename = 'style.css') }}" rel="stylesheet">
+  <title>{% block title %}{% endblock %}NJTECH-CHINA-A</title>
+
+  <!-- 这个口子用于写 css -->
+  {% block page_content_css %}
+  {% endblock %}
+</head>
+<body class="loading">
+  <!-- Loading 层 -->
+  <div id="loading">
+    <img src="{{ url_for('static', filename='assets/loading.gif') }}" alt="Loading...">
+  </div>
+
+  <div id="app">
+    <!-- Navigation -->
+    {% include 'menu.html' %}
+
+    <!-- Page Content -->
+    <div class="main" style="width: 100%; height:100%; box-sizing: border-box;">
+      {% block page_content %}{% endblock %}
+    </div>
+
+    <!-- Footer: MUST mention license AND have a link to team wiki's repository on gitlab.igem.org -->
+    {% include 'footer.html' %}
+
+  </div>
+  <!-- 进度条 & 一键回到顶部 -->
+  <div id="topBtn">
+    <div class="progressBar">
+      <img class="icon-base" src="https://static.igem.wiki/teams/5809/footer/icon-base-78.svg">
+      <div class="cover-layer">
+        <img src="https://static.igem.wiki/teams/5809/footer/icon-cover-78.svg">
+      </div>
+    </div>
+    <div class="backTop">
+      <img src="https://static.igem.wiki/teams/5809/footer/icon-hover-78.svg">
+    </div>
+  </div>
+</body>
+<script>
+  // loading
+  window.addEventListener("load", () => {
+    const loading = document.getElementById("loading");
+    const app = document.getElementById("app");
+    loading.classList.add("hidden");
+    app.classList.add("visible");
+    document.body.classList.remove("loading");
+  });
+
+  //  progressBar & backTop 
+  document.addEventListener('DOMContentLoaded', function () {
+    const coverLayer = document.querySelector('.cover-layer');
+    const backTopBtn = document.querySelector('.backTop');
+
+    // 鼠标监听控制 进度条 & 一键回到顶部
+    const topBtn = document.getElementById("topBtn");
+    topBtn.addEventListener("mouseenter", () => {
+      topBtn.classList.add("active");
+    });
+    topBtn.addEventListener("mouseleave", () => {
+      topBtn.classList.remove("active");
+    });
+
+    const scrollToTop = () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    const updateCoverHeight = () => {
+      // 可滚动的总高度 = 总高度 - 视口高度
+      const totalScrollableHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      // 当前滚动位置
+      const currentScrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const heightRatio = totalScrollableHeight > 0 ? currentScrollTop / totalScrollableHeight : 0;
+      const clampedBaseRatio = Math.max(0, Math.min(1, heightRatio));
+      const minValidHeight = 22.5;
+      const maxValidHeight = 80.5;
+      const validRange = maxValidHeight - minValidHeight;
+      const finalHeightPercent = minValidHeight + (clampedBaseRatio * validRange);
+      // 应用高度（转换为百分比）
+      coverLayer.style.height = `${finalHeightPercent.toFixed(1)}%`;
+    }
+
+    updateCoverHeight(); // 页面加载时执行一次，确保初始状态正确
+    backTopBtn.addEventListener('click', scrollToTop);
+    window.addEventListener('scroll', updateCoverHeight); // 滚动时实时更新高度
+  });
+
+</script>
+<!-- Bootstrap Bundle with Popper -->
+<script src="{{ url_for('static', filename = 'bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename = 'utils/gsap/gsap.min.js') }}"></script>
+<script src="{{ url_for('static', filename = 'utils/gsap/ScrollTrigger.min.js') }}"></script>
+<script src="{{ url_for('static', filename = 'utils/gsap/SplitText.min.js') }}"></script>
+<script src="{{ url_for('static', filename = 'utils/index.js') }}"></script>
+<!-- 这个口子用于写 js -->
+{% block page_content_js %}
+{% endblock %}
+
+</html>

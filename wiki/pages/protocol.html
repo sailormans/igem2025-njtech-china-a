@@ -1,0 +1,377 @@
+{% extends "layout.html" %}
+{% block title %}Protocol |{% endblock %}
+{% block page_content_css %}
+<link href="{{ url_for('static', filename = 'css/template.css') }}" rel="stylesheet">
+{% endblock %}
+{% block page_content %}
+<div class="part-main row p-3">
+  <!-- 左侧导航 -->
+  <div class="col-md-3 sidebar">
+    <h2>WETLAB PROTOCOL</h2>
+    <ul class="sidebar-list">
+      <li><a href="#pcr" class="circle-link">PCR Amplification</a>
+        <div class="progress-bar"></div>
+      </li>
+      <li><a href="#age" class="circle-link">AGE</a></li>
+      <li><a href="#purification" class="circle-link">Product Purification</a></li>
+      <li><a href="#cloning" class="circle-link">One-Step Cloning</a></li>
+      <li><a href="#transformation" class="circle-link">Chemical Transformation</a></li>
+      <li><a href="#colony-pcr" class="circle-link">Colony PCR</a></li>
+      <li><a href="#expression" class="circle-link">Protein Expression</a></li>
+      <li><a href="#extraction" class="circle-link">Protein Extraction</a></li>
+      <li><a href="#purification-conc" class="circle-link">Protein Purification and Concentration</a></li>
+      <li><a href="#sds-page" class="circle-link">SDS-PAGE Analysis</a></li>
+      <li><a href="#plasmid" class="circle-link">Plasmid Extraction</a></li>
+      <li><a href="#fluorescence" class="circle-link">Fluorescence Microscopy</a></li>
+      <li><a href="#microplate" class="circle-link">Microplate Reader</a></li>
+      <li><a href="#mic" class="circle-link">MIC Assay</a></li>
+      <li><a href="#diffusion" class="circle-link">Agar Well Diffusion Assay</a></li>
+    </ul>
+  </div>
+
+  <!-- 右侧内容 -->
+  <div class="col-md-8 content bodyText">
+
+    <section id="pcr">
+      <h2>1. Polymerase Chain Reaction (PCR) Amplification</h2>
+      <div class="section-content">
+        <p>The target DNA fragments were amplified using Polymerase Chain Reaction (PCR). The specific procedure is as follows:</p>
+        <ol>
+          <li>All reaction components were thawed on ice prior to use. The components were added to a PCR tube in the specific volumes listed in Table 1 to constitute the reaction mixture.</li>
+          <li>The reaction mixture was mixed thoroughly by gentle pipetting and then briefly centrifuged to collect the contents at the bottom of the tube.</li>
+          <li>The PCR tube was placed into a thermal cycle, and the amplification program was initiated using the parameters detailed in Table 2.</li>
+          <li>All reagents were stored at -20℃.</li>
+        </ol>
+
+        <table class="table-style">
+          <caption>Table 1. PCR Reaction System</caption>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ddH₂O</td>
+              <td>To 50 µL</td>
+            </tr>
+            <tr>
+              <td>2 × Phanta SE Buffer</td>
+              <td>25 µL</td>
+            </tr>
+            <tr>
+              <td>Forward Primer (10 μM)</td>
+              <td>2 µL</td>
+            </tr>
+            <tr>
+              <td>Reverse Primer (10 μM)</td>
+              <td>2 µL</td>
+            </tr>
+            <tr>
+              <td>Phanta SE Super-Fidelity DNA Polymerase</td>
+              <td>1 µL</td>
+            </tr>
+            <tr>
+              <td>Template DNA</td>
+              <td>x µL</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="table-style">
+          <caption>Table 2. Standard PCR Thermocycling Conditions</caption>
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>Temperature</th>
+              <th>Time</th>
+              <th>Cycles</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Initial Denaturation</td>
+              <td>98℃</td>
+              <td>30 sec</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Denaturation</td>
+              <td>98℃</td>
+              <td>10 sec</td>
+              <td rowspan="3">28-35</td>
+            </tr>
+            <tr>
+              <td>Annealing</td>
+              <td>Tm*</td>
+              <td>5 sec</td>
+            </tr>
+            <tr>
+              <td>Extension</td>
+              <td>72℃</td>
+              <td>5 - 10 sec/kb</td>
+            </tr>
+            <tr>
+              <td>Final Extension</td>
+              <td>72℃</td>
+              <td>1 min</td>
+              <td>1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="age">
+      <h2>2. AGE (agarose gel electrophoresis)</h2>
+      <div class="section-content">
+        <ol>
+          <li>A 1% (w/v) agarose gel was prepared by dissolving agarose powder in 1× TAE buffer. The solution was heated in a microwave oven until the agarose was completely dissolved.</li>
+          <li>After the solution had cooled slightly, 4S Green Plus nucleic acid stain (10,000×) was added at a ratio of 1 µL of stain per 20 mL of agarose solution.</li>
+          <li>The molten agarose solution was poured into a gel casting tray fitted with a comb of the appropriate well number.</li>
+          <li>The gel was allowed to cool and solidify completely. The comb was then carefully removed, and the gel was placed into an electrophoresis chamber submerged in 1× TAE buffer.</li>
+          <li>Prior to loading, 10× DNA loading buffer was added to each sample and mixed. The sample mixtures were subsequently loaded into the wells of the agarose gel using a micropipette.</li>
+          <li>Electrophoresis was conducted at a constant voltage of 105 V for 30 minutes.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="purification">
+      <h2>3. Product Purification</h2>
+      <div class="section-content">
+        <p>Following electrophoresis, the gel was visualized under UV illumination. The DNA bands of the correct size were excised from the gel. The DNA fragments were then purified from the agarose slice using a Vazyme Gel Extraction Kit, following the manufacturer's protocol.</p>
+      </div>
+    </section>
+
+    <section id="cloning">
+      <h2>4. One-Step Cloning of Fragments into <span class="italic">E. coli</span></h2>
+      <div class="section-content">
+        <ol>
+          <li>The required mass of DNA for the recombination reaction was calculated based on the following formulas:
+            <ul>
+              <li><strong>For single-fragment homologous recombination:</strong>
+                <br>Optimal mass of vector (ng) = 0.02 × (vector length in bp)
+                <br>(This corresponds to an amount of 0.03 pmol.)
+                <br>Optimal mass of insert (ng) = 0.04 × (insert length in bp)
+                <br>(This corresponds to an amount of 0.06 pmol.)
+              </li>
+              <li><strong>For multi-fragment homologous recombination:</strong>
+                <br>Optimal mass of vector (ng) = 0.02 × (vector length in bp)
+                <br>(This corresponds to an amount of 0.03 pmol.)
+                <br>Optimal mass of each insert (ng) = 0.02 × (insert length in bp)
+                <br>(This corresponds to an amount of 0.03 pmol for each insert.)
+              </li>
+            </ul>
+            <p>The reaction was assembled on ice as detailed in Table 3.</p>
+          </li>
+        </ol>
+
+        <table class="table-style">
+          <caption>Table 3. Cloning Reaction System</caption>
+          <thead>
+            <tr>
+              <th>Reagent</th>
+              <th>Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Linearized Vector</td>
+              <td>x µL</td>
+            </tr>
+            <tr>
+              <td>Insert(s)</td>
+              <td>Y₁ - Yₙ µL</td>
+            </tr>
+            <tr>
+              <td>2 × CE Mix</td>
+              <td>5 µL</td>
+            </tr>
+            <tr>
+              <td>ddH₂O</td>
+              <td>To 10 µL</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ol start="2">
+          <li>The reaction components were mixed thoroughly by gentle pipetting; vortexing was avoided. The mixture was then briefly centrifuged to collect the solution at the bottom of the tube.</li>
+          <li><strong>Recombination Reaction:</strong>
+            <ul>
+              <li>For single-fragment assembly, the reaction was incubated at 50℃ for 5 minutes.</li>
+              <li>For 2-3 fragment assembly, the reaction was incubated at 50℃ for 15 minutes.</li>
+              <li>Following incubation, the reaction was terminated by cooling to 4℃ or by placing the tube immediately on ice. The assembled product could be stored at -20℃ for up to one week prior to transformation.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="transformation">
+      <h2>5. Chemical Transformation</h2>
+      <div class="section-content">
+        <ol>
+          <li>Chemically competent <span class="italic">E. coli</span> cells and the plasmid DNA were retrieved from storage at -80°C and -20°C, respectively, and thawed on ice.</li>
+          <li>A volume of 10 µL of plasmid DNA was added to 100 µL of thawed competent cells in a microcentrifuge tube. The mixture was gently agitated by flicking the tube and then incubated on ice for 30 minutes.</li>
+          <li>The cell-plasmid mixture was subjected to a heat shock by incubation at 42°C for 90 seconds, followed by immediate transfer to ice for 2-3 minutes.</li>
+          <li>For cell recovery, 700 µL of antibiotic-free LB medium was added to the tube. The culture was then incubated in a shaking incubator at 37°C for 1 hour.</li>
+          <li>Following recovery, a 100 µL aliquot of the cell suspension was spread onto an LB agar plate supplemented with the appropriate antibiotic.</li>
+          <li>The plate was inverted and incubated overnight at 37°C.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="colony-pcr">
+      <h2>6. Colony PCR</h2>
+      <div class="section-content">
+        <p>Colony PCR was performed to screen for positive transformants.</p>
+        <ol>
+          <li>The PCR reaction mixture was prepared on ice according to the volumes specified in Table 4.</li>
+          <li>Individual colonies were selected from the overnight culture plate using a sterile pipette tip. Each colony was then dipped directly into a corresponding PCR tube containing the reaction mixture, thereby introducing the template DNA.</li>
+          <li>The PCR products were analyzed by agarose gel electrophoresis. Colonies that yielded a DNA band of the expected size were considered positive. These positive colonies were subsequently streaked onto new selective agar plates and also inoculated into liquid medium for further cultivation. A portion of the culture was preserved as a glycerol stock (prepared by mixing the cell culture and sterile glycerol in a 1:1 ratio), while the remainder was processed for plasmid extraction and subsequent DNA sequencing verification.</li>
+        </ol>
+
+        <table class="table-style">
+          <caption>Table 4. Colony PCR Reaction System</caption>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2×Rapid Taq Master Mix</td>
+              <td>5 µL</td>
+            </tr>
+            <tr>
+              <td>Forward Primer (100 µM)</td>
+              <td>0.4 µL</td>
+            </tr>
+            <tr>
+              <td>Reverse Primer (100 µM)</td>
+              <td>0.4 µL</td>
+            </tr>
+            <tr>
+              <td>Colony Template</td>
+              <td>Not counting</td>
+            </tr>
+            <tr>
+              <td>ddH₂O</td>
+              <td>To 10 µL</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="expression">
+      <h2>7. Protein Expression: Activation, Inoculation, and Induction</h2>
+      <div class="section-content">
+        <ol>
+          <li><strong>Activation (Starter Culture Preparation):</strong> A starter culture was prepared by inoculating 50 µL of the glycerol stock into 5 mL of LB medium containing the appropriate antibiotic. The culture was incubated for 12 hours at 37°C with shaking at 200 rpm.</li>
+          <li><strong>Inoculation:</strong> The starter culture was used to inoculate 50 mL of fresh LB medium (a 1:1000 dilution, corresponding to a 2% v/v inoculum based on the provided text, but typically 1:100 is standard) in an Erlenmeyer flask. The culture was grown at 37°C with shaking at 200 rpm until the optical density at 600 nm (OD₆₀₀) reached a value of approximately 0.6.</li>
+          <li><strong>Induction:</strong> Protein expression was induced by the addition of Isopropyl β-D-1-thiogalactopyranoside (IPTG) to a final concentration of 0.5 mM. The culture was subsequently incubated for 12-16 hours at a reduced temperature of 20°C with shaking at 200 rpm.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="extraction">
+      <h2>8. Protein Extraction</h2>
+      <div class="section-content">
+        <ol>
+          <li><strong>Cell Harvesting and Washing:</strong> The bacterial culture was harvested by centrifugation at 8,000 rpm for 5 minutes at 4°C. To process the entire culture volume, this step was repeated by decanting the supernatant and adding the remaining culture to the same centrifuge tube. The resulting cell pellet was washed once with RO water and subsequently with 5 mL of PBS (Phosphate-Buffered Saline), with a centrifugation step following each wash to collect the pellet.</li>
+          <li><strong>Cell Resuspension:</strong> After the final wash, the supernatant was completely discarded, and the tube was inverted on absorbent paper to remove any residual liquid. The cell pellet was then thoroughly resuspended in 2 mL of fresh PBS and transferred to a new 5 mL tube. To ensure complete transfer, the original centrifuge tube was rinsed with an additional 1 mL of PBS, which was then pooled with the cell suspension.</li>
+          <li><strong>Cell Lysis by Sonication:</strong> The tube containing the cell suspension was placed in an ice-water bath to maintain a low temperature. The cells were lysed using an ultrasonic processor operating at approximately 300 W. The sonication program consisted of cycles of 3 seconds on followed by a 5-second pause, for a total duration of 10 minutes.</li>
+          <li><strong>Separation of Soluble and Insoluble Fractions:</strong> The resulting cell lysate was clarified by centrifugation at 5,000 rpm for 20 minutes at 4°C.</li>
+          <li><strong>Sample Collection:</strong> The supernatant, containing the soluble protein fraction, was carefully collected for subsequent purification and stored at -20°C. The pellet, containing insoluble proteins and cell debris, was resuspended in 2 mL of PBS, and an aliquot was retained for analysis by SDS-PAGE.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="purification-conc">
+      <h2>9. Protein Purification and Concentration</h2>
+      <div class="section-content">
+        <ol>
+          <li><strong>Column Preparation:</strong> A Ni-NTA (Nickel-Nitriloacetic Acid) affinity column, previously stored in 20% ethanol, was prepared for use. The storage solution was drained, and the column was equilibrated by washing sequentially with 5 mL of Buffer A (Binding/Wash Buffer), 3 mL of Buffer B (Elution Buffer), and finally 5 mL of Buffer A.</li>
+          <li><strong>Protein Binding and Elution:</strong> The clarified cell lysate (soluble fraction) was loaded onto the equilibrated column. The column was then washed twice with 5 mL of Buffer A to remove non-specifically bound proteins. The His-tagged target protein was subsequently eluted with 3 mL of Buffer B, and the eluate was collected.</li>
+          <li><strong>Column Regeneration and Storage:</strong> Following elution, the column was regenerated by washing with 3 mL of Buffer B and 5 mL of Buffer A. It was then prepared for storage by flushing with 20% ethanol.</li>
+          <li><strong>Protein Concentration and Buffer Exchange:</strong> The collected eluate was transferred to an ultrafiltration centrifugal device (e.g., a spin concentrator). The protein was concentrated by centrifugation at 6,500 rpm for 30 minutes at 4°C. To perform a buffer exchange, 2 mL of ultrapure water was added to the concentrated protein, and the centrifugation was repeated. This washing step was performed once more. If the final volume of the concentrated protein solution exceeded 500-700 µL, an additional centrifugation step (5-15 minutes) was performed to achieve the desired concentration.</li>
+          <li><strong>Storage:</strong> The final purified and concentrated protein solution was stored at -20°C.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="sds-page">
+      <h2>10. SDS-PAGE Analysis</h2>
+      <div class="section-content">
+        <p>Protein samples were analyzed by Sodium Dodecyl Sulfate-Polyacrylamide Gel Electrophoresis (SDS-PAGE).</p>
+        <ol>
+          <li><strong>Gel Preparation:</strong> A polyacrylamide gel was prepared using the SDS-PAGE Gel Preparation Kit (Solarbio, Beijing). The gel consisted of a 5% stacking gel and a separating gel of an appropriate acrylamide concentration, selected based on the target protein's molecular weight. The gel casting apparatus was assembled, and the separating gel solution was poured between the glass plates. A layer of water was added to ensure a flat surface. After polymerization, the water was removed, and the stacking gel solution was poured on top. A comb was inserted to create loading wells. The gel was allowed to polymerize completely and was stored at 4°C until use.</li>
+          <li><strong>Sample Preparation:</strong> For each sample, 9 µL of protein solution was mixed with 3 µL of 4× SDS-PAGE loading buffer. The mixture was denatured by heating at 100°C for 10 minutes, then cooled to room temperature and briefly centrifuged.</li>
+          <li><strong>Electrophoresis:</strong> The prepared gel cassette was installed in the electrophoresis tank, which was filled with 1× Tris-glycine-SDS running buffer. After removing the comb, a protein molecular weight marker and the prepared protein samples were loaded into the wells. Electrophoresis was conducted at a constant voltage of 120 V until the bromophenol blue dye front reached the bottom of the gel.</li>
+          <li><strong>Visualization:</strong> Following electrophoresis, the gel was stained with a Coomassie Brilliant Blue staining solution for approximately 40 minutes and subsequently destained in a destaining solution with gentle agitation until the protein bands were clearly visible.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="plasmid">
+      <h2>11. Plasmid Extraction</h2>
+      <div class="section-content">
+        <p>Plasmid DNA was extracted and purified from the bacterial cultures using the FastPure® Plasmid Mini Kit (Vazyme) according to the manufacturer's instructions.</p>
+      </div>
+    </section>
+
+    <section id="fluorescence">
+      <h2>12. Fluorescence Microscopy</h2>
+      <div class="section-content">
+        <p>A single colony of <span class="italic">E. coli</span> was selected and inoculated into LB liquid medium. After 20 hours of cultivation, the culture was diluted to an optical density at 600 nm (OD₆₀₀) of 0.1. Following an additional incubation period of 2-3 hours at 37°C, protein expression was induced by the addition of IPTG to a final concentration of 0.2 mM. After 12 hours of induction, a 1.5 mL aliquot of the culture was harvested by centrifugation at 12,000 rpm for 2 minutes. The supernatant was discarded, and the cell pellet was washed with 1 mL of 1× PBS buffer. A wet mount was prepared from the cell suspension on a microscope slide. The fluorescence intensity of the Bs2 protein was observed under a fluorescence microscope using an excitation wavelength of 447 nm.</p>
+      </div>
+    </section>
+
+    <section id="microplate">
+      <h2>13. Microplate Reader Absorbance Measurement</h2>
+      <div class="section-content">
+        <p>Bacterial growth in the 96-well plates was quantified by measuring the optical density at 600 nm (OD₆₀₀) using a microplate reader. Prior to measurement, the plate layout and measurement parameters were defined in the instrument's control software. Upon completion of the reading cycle, the resulting data was exported and saved for further analysis.</p>
+      </div>
+    </section>
+
+    <section id="mic">
+      <h2>14. Minimum Inhibitory Concentration (MIC) Assay</h2>
+      <div class="section-content">
+        <p>The Minimum Inhibitory Concentration (MIC) of the test samples against an indicator bacterial strain was determined using a broth microdilution method.</p>
+        <ol>
+          <li><strong>Preparation:</strong> All materials, including culture media, PBS buffer, and pipette tips, were sterilized by autoclaving at 121°C for 25 minutes. Sterile 96-well microtiter plates were sterilized under UV light in a laminar flow hood for 30 minutes.</li>
+          <li><strong>Serial Dilution:</strong> A two-fold serial dilution of the test sample was prepared directly in the plate. First, 100 µL of culture medium was added to each well. Then, 100 µL of the sample was added to the first column (A1-H1) and mixed. Subsequently, 100 µL was transferred from the first column to the second, and this process was repeated sequentially up to the tenth column.</li>
+          <li><strong>Inoculation and Controls:</strong> An inoculum of the indicator bacteria, adjusted to a concentration of approximately 10⁸ CFU/mL, was prepared. A volume of 100 µL of this bacterial suspension was then added to all wells from column 1 to column 11.
+            <ul>
+              <li><strong>Test Wells:</strong> Columns 1-10 contained serially diluted samples and bacteria.</li>
+              <li><strong>Positive Control:</strong> Column 11 contained culture medium and bacteria only, serving as the positive growth control.</li>
+              <li><strong>Blank Control:</strong> Column 12 contained culture medium and the undiluted sample (without bacteria), serving as the blank control to correct for sample absorbance.</li>
+            </ul>
+          </li>
+          <li><strong>Incubation and Analysis:</strong> The plate was incubated at 37°C for 16-20 hours. The assay was considered valid only if significant bacterial growth was observed in the positive control wells. The MIC was defined as the lowest concentration of the sample that inhibited bacterial growth by 50% or more, determined by comparing the absorbance of the test wells to that of the positive growth control.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="diffusion">
+      <h2>15. Agar Well Diffusion Assay</h2>
+      <div class="section-content">
+        <p>The antimicrobial activity of the samples was also evaluated using an agar well diffusion method.</p>
+        <ol>
+          <li><strong>Preparation:</strong> LB agar medium and all necessary equipment were sterilized by autoclaving at 121°C for 25 minutes.</li>
+          <li><strong>Plate and Well Preparation:</strong> Under aseptic conditions, molten LB agar was poured into sterile Petri dishes to a uniform depth of approximately 4 mm. After the agar solidified, wells of a consistent diameter were created using a sterile cork borer.</li>
+          <li><strong>Inoculation:</strong> An inoculum of the indicator strain was prepared at a concentration of approximately 10⁸ CFU/mL. A sterile cotton swab was used to evenly inoculate the entire surface of the agar plates, creating a bacterial lawn.</li>
+          <li><strong>Sample Application:</strong> After allowing the surface of the agar to dry, a defined volume of the test sample was added to the wells. An appropriate antibiotic and sterile water were used as the positive and negative controls, respectively.</li>
+          <li><strong>Incubation and Observation:</strong> The plates were sealed and incubated at 37°C for 12-16 hours. The antimicrobial effect was assessed by measuring the diameter of the zone of inhibition (the clear area around the well where bacterial growth was prevented).</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block page_content_js %}
+<script src="{{ url_for('static', filename = 'js/template.js') }}"></script>
+{% endblock %}
